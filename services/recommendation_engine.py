@@ -52,66 +52,54 @@ class RecommendationEngine:
         badges: List[str] = []
         score = 0.0
 
-        # ── 1. KESESUAIAN ACARA (Bobot: 25) ──
-        event_info = EVENT_PRESETS.get(event_name, EVENT_PRESETS["Kuliah Santai"])
+        # ── 1. KESESUAIAN ACARA (Bobot: 35) ──
+        event_info = EVENT_PRESETS.get(event_name, EVENT_PRESETS.get("Kuliah Santai", {"target_formality": 2}))
         target_formality = event_info["target_formality"]
         avg_formality = sum(i.formality for i in items) / len(items)
         formality_diff = abs(target_formality - avg_formality)
 
         if formality_diff <= 0.6:
-            score += 25.0
+            score += 35.0
             badges.append(f"✓ Cocok {event_name}")
         elif formality_diff <= 1.3:
-            score += 18.0
+            score += 25.0
         else:
-            score += 8.0
+            score += 12.0
 
-        # ── 2. KESESUAIAN GAYA / VIBE (Bobot: 25) ──
-        if style_vibe != "Semua Gaya (Bebas)":
-            matching_vibe_count = sum(1 for i in items if i.vibe == style_vibe or style_vibe in i.tags)
-            if matching_vibe_count >= 2:
-                score += 25.0
-                badges.append(f"✓ {style_vibe}")
-            elif matching_vibe_count == 1:
-                score += 16.0
-            else:
-                score += 8.0
-        else:
-            score += 25.0  # Bebas gaya mendapat skor penuh
-
-        # ── 3. KESESUAIAN PALET WARNA (Bobot: 20) ──
+        # ── 2. KESESUAIAN PALET WARNA (Bobot: 25) ──
         if color_palette in self.PALETTE_SETS:
             allowed_colors = self.PALETTE_SETS[color_palette]
             palette_match_count = sum(1 for i in items if i.color in allowed_colors)
             if palette_match_count == len(items):
-                score += 20.0
+                score += 25.0
                 short_name = color_palette.split(" (")[0]
                 badges.append(f"✓ {short_name}")
             elif palette_match_count >= len(items) - 1:
-                score += 14.0
+                score += 18.0
             else:
-                score += 6.0
+                score += 8.0
         else:
-            # Jika palet bebas, gunakan harmoni warna dasar
-            score += 20.0
+            # Jika palet bebas, dapatkan skor penuh
+            score += 25.0
 
-        # ── 4. PREFERENSI OUTER & SUHU (Bobot: 20) ──
+        # ── 3. PREFERENSI OUTER & SUHU (Bobot: 25) ──
+        # Evaluasi Outer (Bobot: 12.5)
         if outer_pref == "Wajib Pakai Outer (Jaket/Blazer/Hoodie)":
             if outer is not None:
-                score += 10.0
+                score += 12.5
                 badges.append("✓ Berjaket/Outer")
             else:
                 score += 0.0
         elif outer_pref == "Tanpa Outer (Atasan Saja)":
             if outer is None:
-                score += 10.0
+                score += 12.5
                 badges.append("✓ Simple Tanpa Outer")
             else:
                 score += 0.0
         else:
-            score += 10.0
+            score += 12.5
 
-        # Evaluasi Suhu
+        # Evaluasi Suhu (Bobot: 12.5)
         target_warmth = 2
         if "Adem" in warmth_pref:
             target_warmth = 1
@@ -121,19 +109,19 @@ class RecommendationEngine:
         avg_warmth = sum(i.warmth for i in items) / len(items)
         warmth_diff = abs(target_warmth - avg_warmth)
         if warmth_diff <= 0.6:
-            score += 10.0
+            score += 12.5
             if target_warmth == 1:
                 badges.append("✓ Bahan Adem")
             elif target_warmth == 3:
                 badges.append("✓ Hangat di AC")
         else:
-            score += max(3.0, 10.0 - (warmth_diff * 4.0))
+            score += max(4.0, 12.5 - (warmth_diff * 5.0))
 
-        # ── 5. HARMONI ESTETIKA WARNA DASAR (Bobot: 10) ──
+        # ── 4. HARMONI ESTETIKA WARNA DASAR (Bobot: 15) ──
         color_score, color_fb = ColorEngine.calculate_outfit_color_score(
             top.color, bottom.color, footwear.color, outer.color if outer else None
         )
-        score += (color_score / 35.0) * 10.0
+        score += (color_score / 35.0) * 15.0
 
         breakdown = {
             "color_feedback": color_fb,

@@ -7,7 +7,7 @@ from typing import List, Optional
 import flet as ft
 
 from models import (
-    Outfit, EVENT_PRESETS, STYLE_VIBES, COLOR_PALETTES,
+    Outfit, EVENT_PRESETS, COLOR_PALETTES,
     OUTER_PREFERENCES, WEATHER_PRESETS
 )
 from services.data_manager import DataManager
@@ -69,12 +69,6 @@ class CriteriaPage(ft.Container):
             on_select=lambda _: self._find_recommendations()
         )
 
-        self.chip_vibe = ChipSelector(
-            options=STYLE_VIBES,
-            default_value=STYLE_VIBES[0],
-            on_select=lambda _: self._find_recommendations()
-        )
-
         self.chip_palette = ChipSelector(
             options=COLOR_PALETTES,
             default_value=COLOR_PALETTES[0],
@@ -130,13 +124,11 @@ class CriteriaPage(ft.Container):
                 ft.Text("Sesuaikan Kriteria Penampilan:", size=15, weight=ft.FontWeight.BOLD, color=Theme.TEXT_PRIMARY),
                 ft.Text("1. 🎭 Kategori Acara / Agenda:", size=11, weight=ft.FontWeight.BOLD, color=Theme.ACCENT_PRIMARY),
                 self.chip_event,
-                ft.Text("2. 🕶️ Gaya / Vibe Penampilan:", size=11, weight=ft.FontWeight.BOLD, color=Theme.ACCENT_PRIMARY),
-                self.chip_vibe,
-                ft.Text("3. 🎨 Preferensi Palet Warna:", size=11, weight=ft.FontWeight.BOLD, color=Theme.ACCENT_PRIMARY),
+                ft.Text("2. 🎨 Preferensi Palet Warna:", size=11, weight=ft.FontWeight.BOLD, color=Theme.ACCENT_PRIMARY),
                 self.chip_palette,
-                ft.Text("4. 🧥 Penggunaan Jaket / Outer:", size=11, weight=ft.FontWeight.BOLD, color=Theme.ACCENT_PRIMARY),
+                ft.Text("3. 🧥 Penggunaan Jaket / Outer:", size=11, weight=ft.FontWeight.BOLD, color=Theme.ACCENT_PRIMARY),
                 self.chip_outer,
-                ft.Text("5. 🌡️ Kenyamanan Suhu Lingkungan:", size=11, weight=ft.FontWeight.BOLD, color=Theme.ACCENT_PRIMARY),
+                ft.Text("4. 🌡️ Kenyamanan Suhu Lingkungan:", size=11, weight=ft.FontWeight.BOLD, color=Theme.ACCENT_PRIMARY),
                 self.chip_warmth,
                 btn_search,
                 ft.Container(content=self.info_count_lbl, alignment=ft.Alignment.CENTER),
@@ -184,14 +176,12 @@ class CriteriaPage(ft.Container):
 
     def _find_recommendations(self) -> None:
         event = self.chip_event.get_value()
-        vibe = self.chip_vibe.get_value()
         palette = self.chip_palette.get_value()
         outer = self.chip_outer.get_value()
         warmth = self.chip_warmth.get_value()
 
         self.current_results = self.recommendation_engine.generate_criteria_recommendations(
             event_name=event,
-            style_vibe=vibe,
             color_palette=palette,
             outer_pref=outer,
             warmth_pref=warmth,

@@ -97,11 +97,6 @@ EVENT_PRESETS = {
         "allowed_categories": ["Atasan", "Bawahan", "Outer", "Alas Kaki"],
         "icon": "🎒"
     },
-    "Presentasi / Seminar Kampus": {
-        "target_formality": 4,
-        "preferred_subcategories": ["Kemeja Formal", "Batik", "Blazer", "Celana Bahan/Formal", "Celana Chino", "Sepatu Formal/Pantofel", "Loafers"],
-        "icon": "👔"
-    },
     "Nongkrong / Hangout": {
         "target_formality": 2,
         "allowed_categories": ["Atasan", "Bawahan", "Outer", "Alas Kaki"],
@@ -111,11 +106,6 @@ EVENT_PRESETS = {
         "target_formality": 5,
         "preferred_subcategories": ["Kemeja Formal", "Batik", "Blazer", "Celana Bahan/Formal", "Sepatu Formal/Pantofel"],
         "icon": "🎓"
-    },
-    "Santai di Kos / Olahraga": {
-        "target_formality": 1,
-        "preferred_subcategories": ["Kaos Polos", "Celana Pendek", "Jogger/Cargo", "Sepatu Olahraga", "Sandal Kasual"],
-        "icon": "🏃"
     }
 }
 
