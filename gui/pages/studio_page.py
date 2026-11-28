@@ -10,6 +10,7 @@ from typing import List, Optional
 import flet as ft
 
 from models import ClothingItem, Outfit
+from models.constants import EVENT_PRESETS
 from services.data_manager import DataManager
 from services.recommendation_engine import RecommendationEngine
 from gui.components.image_helper import build_item_visual
@@ -116,6 +117,19 @@ class StudioPage(ft.Container):
         )
 
         # ── 3. KOLOM KANAN: LIVE STYLE EVALUATOR & ACTION ──
+        event_keys = list(EVENT_PRESETS.keys())
+        self.event_dropdown = ft.Dropdown(
+            options=[ft.dropdown.Option(k) for k in event_keys],
+            value=event_keys[0] if event_keys else "Kuliah Santai",
+            bgcolor=Theme.BG_INPUT,
+            color=Theme.TEXT_PRIMARY,
+            border_color=Theme.BORDER_SUBTLE,
+            text_size=12,
+            height=42,
+            content_padding=ft.Padding.symmetric(horizontal=12, vertical=8),
+            on_select=lambda e: self._on_event_changed(),
+        )
+
         self.score_display = ft.Text(
             "0%",
             size=44,
@@ -199,7 +213,9 @@ class StudioPage(ft.Container):
             spacing=12,
             controls=[
                 ft.Text("📊 Live Style Evaluator", size=16, weight=ft.FontWeight.BOLD, color=Theme.TEXT_PRIMARY),
-                ft.Text("Skor kecocokan terhitung otomatis setiap pakaian digeser:", size=11, color=Theme.TEXT_MUTED),
+                ft.Text("Pilih acuan acara & lihat skor kecocokan otomatis:", size=11, color=Theme.TEXT_MUTED),
+                ft.Text("Untuk Acara / Agenda:", size=11, weight=ft.FontWeight.BOLD, color=Theme.TEXT_PRIMARY),
+                self.event_dropdown,
                 ft.Row(
                     vertical_alignment=ft.CrossAxisAlignment.CENTER,
                     spacing=12,
@@ -375,6 +391,9 @@ class StudioPage(ft.Container):
 
         self._update_display()
 
+    def _on_event_changed(self) -> None:
+        self._update_display()
+
     def _update_slot_view(self, slot_dict: dict, item: Optional[ClothingItem], current_idx: int, total_count: int, none_label: str) -> None:
         if item is None:
             slot_dict["visual_box"].content = ft.Icon(ft.Icons.BLOCK, size=24, color=Theme.TEXT_MUTED)
@@ -408,11 +427,13 @@ class StudioPage(ft.Container):
                 outer=current_outer,
                 name="Kombinasi Studio"
             )
+            selected_event = self.event_dropdown.value or "Kuliah Santai"
             score, breakdown = self.recommendation_engine.evaluate_outfit(
                 top=current_top,
                 bottom=current_bottom,
                 footwear=current_footwear,
-                outer=current_outer
+                outer=current_outer,
+                event_name=selected_event,
             )
             active_outfit.score = score
             active_outfit.score_breakdown = breakdown
@@ -428,11 +449,17 @@ class StudioPage(ft.Container):
                 self.score_badge_lbl.value = "✨ Kombinasi Cukup Harmonis"
                 self.score_badge_lbl.color = Theme.ACCENT_SAGE
             else:
-                self.score_badge_lbl.value = "⚠️ Warna Kurang Nyambung"
+                self.score_badge_lbl.value = "⚠️ Kurang Serasi / Kurang Pas"
                 self.score_badge_lbl.color = Theme.ACCENT_TERRACOTTA
 
+            items_eval = [current_top, current_bottom, current_footwear] + ([current_outer] if current_outer else [])
+            avg_formality = sum(i.formality for i in items_eval) / len(items_eval)
+
             self.lbl_color_fb.value = f"• Warna: {breakdown.get('color_feedback', '-')}"
-            self.lbl_formality_fb.value = f"• Evaluasi Gaya: Skor formalitas {breakdown.get('formality_score', 0):.0f}%"
+            self.lbl_formality_fb.value = (
+                f"• Kesesuaian Acara ({selected_event}): "
+                f"{breakdown.get('formality_score', 0):.0f}% (Level Formalitas {avg_formality:.1f}/5)"
+            )
 
             # Color swatches
             self.swatch_row.controls.clear()
