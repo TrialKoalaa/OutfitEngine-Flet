@@ -59,12 +59,13 @@ class RecommendationEngine:
         formality_diff = abs(target_formality - avg_formality)
 
         if formality_diff <= 0.6:
-            score += 35.0
+            formality_pts = 35.0
             badges.append(f"✓ Cocok {event_name}")
         elif formality_diff <= 1.3:
-            score += 25.0
+            formality_pts = 25.0
         else:
-            score += 12.0
+            formality_pts = 12.0
+        score += formality_pts
 
         # ── 2. KESESUAIAN PALET WARNA (Bobot: 25) ──
         if color_palette in self.PALETTE_SETS:
@@ -126,6 +127,7 @@ class RecommendationEngine:
         breakdown = {
             "color_feedback": color_fb,
             "event_feedback": f"Sesuai agenda {event_name}",
+            "formality_score": round((formality_pts / 35.0) * 100.0, 1),
             "badges": badges
         }
 
