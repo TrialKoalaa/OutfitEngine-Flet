@@ -7,8 +7,7 @@ CATEGORIES = [
     "Atasan",
     "Bawahan",
     "Outer",
-    "Alas Kaki",
-    "Aksesoris"
+    "Alas Kaki"
 ]
 
 # Ikon Representasi Kategori
@@ -16,8 +15,7 @@ CATEGORY_ICONS = {
     "Atasan": "👕",
     "Bawahan": "👖",
     "Outer": "🧥",
-    "Alas Kaki": "👟",
-    "Aksesoris": "🧢"
+    "Alas Kaki": "👟"
 }
 
 # Subkategori Populer per Kategori Utama
@@ -25,8 +23,7 @@ SUBCATEGORIES = {
     "Atasan": ["Kaos Polos", "Kaos Grafis", "Kemeja Formal", "Kemeja Kasual/Flanel", "Polo Shirt", "Batik"],
     "Bawahan": ["Celana Chino", "Celana Jeans", "Celana Bahan/Formal", "Celana Pendek", "Jogger/Cargo", "Rok"],
     "Outer": ["Jaket Denim", "Hoodie/Sweater", "Cardigan", "Blazer", "Jaket Bomber", "Jaket Parasut"],
-    "Alas Kaki": ["Sneakers Kasual", "Sepatu Formal/Pantofel", "Loafers", "Sepatu Olahraga", "Sandal Kasual"],
-    "Aksesoris": ["Topi", "Tas Ransel", "Tote Bag", "Jam Tangan", "Kacamata"]
+    "Alas Kaki": ["Sneakers Kasual", "Sepatu Formal/Pantofel", "Loafers", "Sepatu Olahraga", "Sandal Kasual"]
 }
 
 # Pilihan Gaya / Vibe Penampilan
