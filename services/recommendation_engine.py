@@ -134,6 +134,28 @@ class RecommendationEngine:
         final_score = round(min(100.0, max(20.0, score)), 1)
         return final_score, breakdown, badges
 
+    def _preselect_candidates(
+        self,
+        items: List[ClothingItem],
+        target_formality: int,
+        allowed_colors: Optional[set],
+        target_warmth: int,
+        limit: int,
+    ) -> List[ClothingItem]:
+        """Menyaring kandidat terbaik per kategori agar kombinasi tetap cepat pada lemari besar."""
+        if len(items) <= limit:
+            return items
+
+        def item_fitness(item: ClothingItem) -> float:
+            color_fit = 2.0 if (allowed_colors is None or item.color in allowed_colors) else 0.0
+            form_fit = max(0.0, 2.0 - abs(target_formality - item.formality) * 0.5)
+            warm_fit = max(0.0, 1.0 - abs(target_warmth - item.warmth) * 0.4)
+            # Sedikit prioritas ke item yang lebih jarang dipakai agar rotasi lemari merata
+            wear_bonus = max(0.0, 0.3 - (item.times_worn * 0.01))
+            return color_fit + form_fit + warm_fit + wear_bonus
+
+        return sorted(items, key=item_fitness, reverse=True)[:limit]
+
     def generate_criteria_recommendations(
         self,
         event_name: str = "Kuliah Santai",
@@ -144,7 +166,7 @@ class RecommendationEngine:
         top_n: int = 5
     ) -> List[Outfit]:
         """
-        Menghasilkan N kombinasi outfit terbaik yang paling cocok dengan seluruh kriteria yang dipilih.
+        Menghasilkan N kombinasi outfit terbaik yang beragam dan paling cocok dengan seluruh kriteria.
         """
         all_items = self.data_manager.load_wardrobe()
         if not all_items:
@@ -158,16 +180,28 @@ class RecommendationEngine:
         if not tops or not bottoms or not footwears:
             return []
 
+        # Pre-filter kandidat terbaik per kategori untuk menjaga kecepatan saat item banyak
+        target_formality = EVENT_PRESETS.get(
+            event_name, EVENT_PRESETS.get("Kuliah Santai", {"target_formality": 2})
+        )["target_formality"]
+        allowed_colors = self.PALETTE_SETS.get(color_palette)
+        target_warmth = 1 if "Adem" in warmth_pref else (3 if "Hangat" in warmth_pref else 2)
+
+        tops = self._preselect_candidates(tops, target_formality, allowed_colors, target_warmth, limit=12)
+        bottoms = self._preselect_candidates(bottoms, target_formality, allowed_colors, target_warmth, limit=10)
+        footwears = self._preselect_candidates(footwears, target_formality, allowed_colors, target_warmth, limit=8)
+        outers = self._preselect_candidates(outers, target_formality, allowed_colors, target_warmth, limit=7)
+
         # Tentukan kandidat outer berdasarkan preferensi
         if outer_pref == "Tanpa Outer (Atasan Saja)":
-            candidate_outers = [None]
+            candidate_outers: List[Optional[ClothingItem]] = [None]
         elif outer_pref == "Wajib Pakai Outer (Jaket/Blazer/Hoodie)" and outers:
-            candidate_outers = outers
+            candidate_outers = list(outers)
         else:
-            candidate_outers = outers + [None] if outers else [None]
+            candidate_outers = list(outers) + [None] if outers else [None]
 
-        all_combos: List[Outfit] = []
-
+        # Simpan tuple ringan dulu (tanpa alokasi objek Outfit di dalam loop)
+        scored_combos = []
         for top, bottom, shoes, outer in itertools.product(
             tops, bottoms, footwears, candidate_outers
         ):
@@ -182,26 +216,71 @@ class RecommendationEngine:
                 outer_pref=outer_pref,
                 warmth_pref=warmth_pref
             )
+            scored_combos.append((score, top, bottom, shoes, outer, breakdown, badges))
 
+        # Urutkan berdasarkan skor tertinggi
+        scored_combos.sort(key=lambda c: c[0], reverse=True)
+
+        # Seleksi dengan Diversity Filter agar Top-N tidak monoton
+        selected = []
+        used_tops = set()
+        used_bottoms = set()
+        used_keys = set()
+
+        # Pass 1: Atasan dan Bawahan wajib unik di antara rekomendasi
+        for combo in scored_combos:
+            if len(selected) >= top_n:
+                break
+            _, top, bottom, shoes, outer, _, _ = combo
+            if top.id not in used_tops and bottom.id not in used_bottoms:
+                selected.append(combo)
+                used_tops.add(top.id)
+                used_bottoms.add(bottom.id)
+                used_keys.add((top.id, bottom.id, shoes.id, outer.id if outer else None))
+
+        # Pass 2: Jika masih kurang dari top_n (misal lemari kecil), cukup Atasan yang unik
+        if len(selected) < top_n:
+            for combo in scored_combos:
+                if len(selected) >= top_n:
+                    break
+                _, top, bottom, shoes, outer, _, _ = combo
+                key = (top.id, bottom.id, shoes.id, outer.id if outer else None)
+                if key not in used_keys and top.id not in used_tops:
+                    selected.append(combo)
+                    used_tops.add(top.id)
+                    used_keys.add(key)
+
+        # Pass 3: Fallback terakhir jika masih kurang dari top_n
+        if len(selected) < top_n:
+            for combo in scored_combos:
+                if len(selected) >= top_n:
+                    break
+                _, top, bottom, shoes, outer, _, _ = combo
+                key = (top.id, bottom.id, shoes.id, outer.id if outer else None)
+                if key not in used_keys:
+                    selected.append(combo)
+                    used_keys.add(key)
+
+        # Bangun objek Outfit hanya untuk hasil akhir yang terpilih
+        results: List[Outfit] = []
+        for score, top, bottom, shoes, outer, breakdown, badges in selected:
             outfit_name = f"{top.subcategory} + {bottom.subcategory}"
             if outer:
                 outfit_name += f" ({outer.subcategory})"
-
-            outfit = Outfit(
-                top=top,
-                bottom=bottom,
-                footwear=shoes,
-                outer=outer,
-                name=outfit_name,
-                score=score,
-                score_breakdown=breakdown,
-                criteria_badges=badges
+            results.append(
+                Outfit(
+                    top=top,
+                    bottom=bottom,
+                    footwear=shoes,
+                    outer=outer,
+                    name=outfit_name,
+                    score=score,
+                    score_breakdown=breakdown,
+                    criteria_badges=badges
+                )
             )
-            all_combos.append(outfit)
 
-        # Urutkan berdasarkan skor kecocokan kriteria tertinggi
-        all_combos.sort(key=lambda o: o.score, reverse=True)
-        return all_combos[:top_n]
+        return results
 
     def evaluate_outfit(
         self,
