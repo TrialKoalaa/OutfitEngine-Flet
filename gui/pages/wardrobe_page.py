@@ -3,10 +3,10 @@ gui/pages/wardrobe_page.py — Halaman Katalog Pakaian Digital di Flet.
 Desain: "Outfit Journey" — Minimalist Wardrobe, Category Pills, & High-Res Cards.
 """
 
-from typing import List, Optional
+from typing import List
 import flet as ft
 
-from models import ClothingItem, CATEGORIES, STYLE_VIBES
+from models import ClothingItem
 from services.data_manager import DataManager
 from gui.components.item_card import ItemCard
 from gui.components.chip_selector import ChipSelector

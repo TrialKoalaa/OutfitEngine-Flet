@@ -3,7 +3,7 @@ services/color_engine.py — Mesin Evaluasi Harmoni Warna Pakaian.
 Menerapkan logika percabangan, dictionary lookup, tuple/set operations untuk menilai keserasian warna.
 """
 
-from typing import Tuple, List
+from typing import Tuple
 from models.constants import NEUTRAL_COLORS, SPECIAL_HARMONY_PAIRS
 
 

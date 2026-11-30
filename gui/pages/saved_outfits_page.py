@@ -3,10 +3,9 @@ gui/pages/saved_outfits_page.py — Halaman Koleksi Setelan Favorit & Kustom di 
 Menggunakan Tema Studio Earth Tone & Sand Gold.
 """
 
-from typing import List, Dict, Any
 import flet as ft
 
-from models import Outfit, ClothingItem
+from models import Outfit
 from services.data_manager import DataManager
 from gui.components.outfit_preview import OutfitPreview
 from gui.theme import Theme, safe_update, get_page

@@ -3,7 +3,7 @@ gui/pages/criteria_page.py — Halaman Khusus Rekomendasi OOTD Berbasis Kriteria
 Dilengkapi dengan Selektor Tombol Kapsul (Interactive Tag Chips) dan Tema Earth Tone.
 """
 
-from typing import List, Optional
+from typing import List
 import flet as ft
 
 from models import (
@@ -14,7 +14,7 @@ from services.data_manager import DataManager
 from services.recommendation_engine import RecommendationEngine
 from gui.components.outfit_preview import OutfitPreview
 from gui.components.chip_selector import ChipSelector
-from gui.theme import Theme, safe_update, get_page
+from gui.theme import Theme, safe_update
 
 
 class CriteriaPage(ft.Container):

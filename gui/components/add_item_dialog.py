@@ -12,7 +12,7 @@ from models import (
     CATEGORIES, SUBCATEGORIES, COLORS, STYLE_VIBES
 )
 from services.data_manager import DataManager
-from gui.theme import Theme, safe_update
+from gui.theme import Theme
 
 
 def pick_image_file_dialog() -> Optional[str]:

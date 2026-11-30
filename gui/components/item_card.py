@@ -7,7 +7,7 @@ from typing import Callable, Optional
 import flet as ft
 from models import ClothingItem
 from gui.components.image_helper import build_item_visual
-from gui.theme import Theme, get_page, safe_update
+from gui.theme import Theme, get_page
 
 
 class ItemCard(ft.Container):

@@ -8,10 +8,8 @@ Mendukung:
 import itertools
 from typing import List, Optional, Tuple, Dict, Any
 
-from models import ClothingItem, TopItem, BottomItem, OuterItem, FootwearItem, Outfit
-from models.constants import (
-    EVENT_PRESETS, WEATHER_PRESETS, NEUTRAL_COLORS
-)
+from models import ClothingItem, Outfit
+from models.constants import EVENT_PRESETS
 from services.color_engine import ColorEngine
 from services.data_manager import DataManager
 
@@ -36,7 +34,6 @@ class RecommendationEngine:
         footwear: ClothingItem,
         outer: Optional[ClothingItem] = None,
         event_name: str = "Kuliah Santai",
-        style_vibe: str = "Semua Gaya (Bebas)",
         color_palette: str = "Bebas / Semua Warna",
         outer_pref: str = "Fleksibel / Sesuai Kebutuhan",
         warmth_pref: str = "Normal / Sejuk"
@@ -159,7 +156,6 @@ class RecommendationEngine:
     def generate_criteria_recommendations(
         self,
         event_name: str = "Kuliah Santai",
-        style_vibe: str = "Semua Gaya (Bebas)",
         color_palette: str = "Bebas / Semua Warna",
         outer_pref: str = "Fleksibel / Sesuai Kebutuhan",
         warmth_pref: str = "Normal / Sejuk",
@@ -211,7 +207,6 @@ class RecommendationEngine:
                 footwear=shoes,
                 outer=outer,
                 event_name=event_name,
-                style_vibe=style_vibe,
                 color_palette=color_palette,
                 outer_pref=outer_pref,
                 warmth_pref=warmth_pref

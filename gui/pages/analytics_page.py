@@ -3,13 +3,13 @@ gui/pages/analytics_page.py — Halaman Analisis Statistik Lemari & Riwayat Pema
 Menggunakan Tema Studio Earth Tone & Sand Gold.
 """
 
-from typing import Dict, Any, List
+from typing import List
 import flet as ft
 
 from services.data_manager import DataManager
 from services.analytics_engine import AnalyticsEngine
 from models import ClothingItem
-from gui.theme import Theme, safe_update, get_page
+from gui.theme import Theme, safe_update
 
 
 class AnalyticsPage(ft.Container):

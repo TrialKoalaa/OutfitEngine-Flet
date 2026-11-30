@@ -10,7 +10,7 @@ import flet as ft
 from models import Outfit, ClothingItem
 from services.data_manager import DataManager
 from gui.components.image_helper import build_item_visual
-from gui.theme import Theme, get_page, safe_update
+from gui.theme import Theme, get_page
 
 
 class OutfitPreview(ft.Container):

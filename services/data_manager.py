@@ -10,7 +10,7 @@ import uuid
 from datetime import datetime
 from typing import List, Dict, Optional, Any
 
-from models import ClothingItem, TopItem, BottomItem, OuterItem, FootwearItem, Outfit
+from models import ClothingItem, Outfit
 
 
 class DataManager:

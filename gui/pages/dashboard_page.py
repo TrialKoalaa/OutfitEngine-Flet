@@ -4,7 +4,7 @@ Desain: "Outfit Journey" — Pastel Status Cards (Clean, Worn, Laundry), Rewear 
 """
 
 from datetime import datetime
-from typing import Optional, List
+from typing import List
 import flet as ft
 
 from models import Outfit, EVENT_PRESETS, WEATHER_PRESETS
@@ -12,7 +12,7 @@ from services.data_manager import DataManager
 from services.recommendation_engine import RecommendationEngine
 from services.analytics_engine import AnalyticsEngine
 from gui.components.outfit_preview import OutfitPreview
-from gui.theme import Theme, safe_update, get_page
+from gui.theme import Theme, safe_update
 
 
 class DashboardPage(ft.Container):

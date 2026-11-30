@@ -4,7 +4,7 @@ Menghubungkan sidebar navigasi, pertukaran halaman, tema, dan status bar.
 Desain: "Outfit Journey" — Warm Ivory Canvas & Modern Soft Pastel Aesthetic.
 """
 
-from typing import Dict, Any, Optional
+from typing import Dict, Optional
 import flet as ft
 
 from services.data_manager import DataManager
