@@ -76,6 +76,8 @@ class OutfitEngineApp:
             auth_service=self.auth_service,
             on_login_success=self._enter_main_app,
         )
+        self.page.on_resized = lambda e: login_page.update_responsive(self.page.width or 1260)
+        login_page.update_responsive(self.page.width or 1260)
         self.page.add(login_page)
         self.page.update()
 
@@ -116,6 +118,7 @@ class OutfitEngineApp:
         )
 
         if self.page:
+            self.page.on_resized = None
             self.page.controls.clear()
             self.page.add(main_layout)
 
