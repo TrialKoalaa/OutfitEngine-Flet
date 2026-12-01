@@ -205,7 +205,7 @@ class LoginPage(ft.Container):
                     "Menilai kesesuaian acara, palet warna, suhu, & harmoni estetika.",
                 ),
                 feature_row(
-                    ft.Icons.STYLER_OUTLINED,
+                    ft.Icons.PALETTE_OUTLINED,
                     "Studio Manekin Mix & Match",
                     "Eksperimen padu-padan visual dan lihat skor gaya secara real-time.",
                 ),
