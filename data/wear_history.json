@@ -44,5 +44,28 @@
     },
     "score": 90.0,
     "notes": "Rekomendasi kriteria Streetwear"
+  },
+  {
+    "id": "LOG-261130142623",
+    "date": "2026-11-30",
+    "outfit_name": "Polo Shirt + Celana Jeans",
+    "top": {
+      "id": "TOP-020",
+      "name": "Kaos Polo Abu-abu Melange",
+      "color": "Abu-abu"
+    },
+    "bottom": {
+      "id": "BTM-009",
+      "name": "Celana Jeans Slim Hitam Pekat",
+      "color": "Hitam"
+    },
+    "footwear": {
+      "id": "SHO-014",
+      "name": "Sepatu Running / Sport Abu-abu",
+      "color": "Abu-abu"
+    },
+    "outer": null,
+    "score": 100.0,
+    "notes": "Dipakai dari rekomendasi kriteria"
   }
 ]

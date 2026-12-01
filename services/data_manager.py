@@ -16,19 +16,55 @@ from models import ClothingItem, Outfit
 class DataManager:
     """Mengelola persistensi data pakaian, riwayat pemakaian, dan foto lokal."""
 
-    def __init__(self, base_dir: Optional[str] = None) -> None:
+    def __init__(self, base_dir: Optional[str] = None, user_id: Optional[str] = None) -> None:
         if base_dir is None:
             base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-        
+
+        self.base_dir = base_dir
         self.data_dir = os.path.join(base_dir, "data")
-        self.images_dir = os.path.join(self.data_dir, "images")
-        
+        self.shared_images_dir = os.path.join(self.data_dir, "images")
+        self.template_wardrobe_file = os.path.join(self.data_dir, "wardrobe.json")
         os.makedirs(self.data_dir, exist_ok=True)
+        os.makedirs(self.shared_images_dir, exist_ok=True)
+
+        self.user_id: Optional[str] = None
+        self.set_user(user_id)
+
+    def set_user(self, user_id: Optional[str]) -> None:
+        """Mengatur direktori penyimpanan aktif sesuai user_id yang login."""
+        self.user_id = user_id
+        if user_id:
+            active_dir = os.path.join(self.data_dir, "users", user_id)
+            self.images_dir = os.path.join(active_dir, "images")
+        else:
+            active_dir = self.data_dir
+            self.images_dir = self.shared_images_dir
+
+        os.makedirs(active_dir, exist_ok=True)
         os.makedirs(self.images_dir, exist_ok=True)
 
-        self.wardrobe_file = os.path.join(self.data_dir, "wardrobe.json")
-        self.history_file = os.path.join(self.data_dir, "wear_history.json")
-        self.saved_outfits_file = os.path.join(self.data_dir, "saved_outfits.json")
+        self.wardrobe_file = os.path.join(active_dir, "wardrobe.json")
+        self.history_file = os.path.join(active_dir, "wear_history.json")
+        self.saved_outfits_file = os.path.join(active_dir, "saved_outfits.json")
+
+    def provision_user_storage(self, user_id: str, use_starter_catalog: bool = False) -> None:
+        """Menyiapkan direktori lemari user baru (kosong atau salinan katalog demo)."""
+        user_dir = os.path.join(self.data_dir, "users", user_id)
+        os.makedirs(os.path.join(user_dir, "images"), exist_ok=True)
+
+        target_wardrobe = os.path.join(user_dir, "wardrobe.json")
+        if not os.path.exists(target_wardrobe):
+            if use_starter_catalog and os.path.exists(self.template_wardrobe_file):
+                shutil.copy2(self.template_wardrobe_file, target_wardrobe)
+            else:
+                with open(target_wardrobe, "w", encoding="utf-8") as f:
+                    json.dump([], f, indent=2, ensure_ascii=False)
+
+        for empty_name in ("wear_history.json", "saved_outfits.json"):
+            target_file = os.path.join(user_dir, empty_name)
+            if not os.path.exists(target_file):
+                with open(target_file, "w", encoding="utf-8") as f:
+                    json.dump([], f, indent=2, ensure_ascii=False)
 
     # ==========================================
     # 1. PENGELOLAAN ITEM PAKAIAN (WARDROBE)

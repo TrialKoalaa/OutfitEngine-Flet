@@ -7,6 +7,8 @@ Desain: "Outfit Journey" — Warm Ivory Canvas & Modern Soft Pastel Aesthetic.
 from typing import Dict, Optional
 import flet as ft
 
+from models.user import User
+from services.auth_service import AuthService
 from services.data_manager import DataManager
 from services.recommendation_engine import RecommendationEngine
 from services.analytics_engine import AnalyticsEngine
@@ -18,6 +20,7 @@ from gui.pages.wardrobe_page import WardrobePage
 from gui.pages.studio_page import StudioPage
 from gui.pages.saved_outfits_page import SavedOutfitsPage
 from gui.pages.analytics_page import AnalyticsPage
+from gui.pages.login_page import LoginPage
 
 
 class OutfitEngineApp:
@@ -27,6 +30,8 @@ class OutfitEngineApp:
         self.page = page
 
         # Inisialisasi Layanan Backend (Singleton per App)
+        self.auth_service = AuthService()
+        self.current_user: Optional[User] = None
         self.data_manager = DataManager()
         self.recommendation_engine = RecommendationEngine(self.data_manager)
         self.analytics_engine = AnalyticsEngine(self.data_manager)
@@ -55,17 +60,43 @@ class OutfitEngineApp:
         page.window.min_width = 1000
         page.window.min_height = 680
 
-        # Bangun Komponen
+        saved_user = self.auth_service.get_saved_session_user()
+        if saved_user is not None:
+            self._enter_main_app(saved_user)
+        else:
+            self._show_login_screen()
+
+    def _show_login_screen(self) -> None:
+        """Menampilkan halaman login sebelum memasuki ruang kerja utama."""
+        self.current_user = None
+        if not self.page:
+            return
+        self.page.controls.clear()
+        login_page = LoginPage(
+            auth_service=self.auth_service,
+            on_login_success=self._enter_main_app,
+        )
+        self.page.add(login_page)
+        self.page.update()
+
+    def _enter_main_app(self, user: User) -> None:
+        """Memuat data lemari milik user dan merender ruang kerja utama."""
+        self.current_user = user
+        self.data_manager.set_user(user.user_id)
+
+        self.nav_buttons.clear()
+        self.nav_texts.clear()
+        self.nav_icons.clear()
+        self.pages.clear()
+
         sidebar = self._build_sidebar()
         self.content_container = ft.Container(
             expand=True,
             bgcolor=Theme.BG_ROOT,
         )
         status_bar = self._build_status_bar()
-
         self._build_pages()
 
-        # Layout Utama
         main_layout = ft.Column(
             expand=True,
             spacing=0,
@@ -84,10 +115,17 @@ class OutfitEngineApp:
             ]
         )
 
-        page.add(main_layout)
+        if self.page:
+            self.page.controls.clear()
+            self.page.add(main_layout)
 
         # Buka Halaman Dashboard sebagai landing page
         self.show_page("dashboard")
+
+    def _handle_logout(self) -> None:
+        """Keluar dari akun aktif dan kembali ke layar login."""
+        self.auth_service.logout()
+        self._show_login_screen()
 
     def _build_sidebar(self) -> ft.Container:
         """Membangun navigasi samping (sidebar) bergaya Outfit Journey."""
@@ -156,18 +194,84 @@ class OutfitEngineApp:
             self.nav_icons[page_key] = icn
             menu_controls.append(btn)
 
-        # Tag Status / Theme indicator di bawah
-        theme_box = ft.Container(
-            padding=ft.Padding.only(left=20, right=20, bottom=20),
-            content=ft.Row(
-                spacing=6,
+        # Profil User Aktif & Tombol Keluar di bawah sidebar
+        user_name = self.current_user.full_name if self.current_user else "Pengguna"
+        user_sub = (
+            "Mode Demo / Tamu"
+            if (self.current_user and self.current_user.is_guest)
+            else f"@{self.current_user.username}" if self.current_user else ""
+        )
+        user_initials = self.current_user.initials if self.current_user else "U"
+
+        profile_box = ft.Container(
+            margin=ft.Margin.only(left=12, right=12, bottom=16),
+            padding=10,
+            border_radius=12,
+            bgcolor=Theme.BG_CARD,
+            border=Theme.subtle_border(1),
+            content=ft.Column(
+                spacing=8,
                 controls=[
-                    ft.Icon(ft.Icons.FLIGHT_TAKEOFF_ROUNDED, size=14, color=Theme.TEXT_MUTED),
-                    ft.Text(
-                        "Theme: Outfit Journey Pastel",
-                        size=10,
-                        weight=ft.FontWeight.W_500,
-                        color=Theme.TEXT_MUTED,
+                    ft.Row(
+                        spacing=10,
+                        vertical_alignment=ft.CrossAxisAlignment.CENTER,
+                        controls=[
+                            ft.Container(
+                                width=34,
+                                height=34,
+                                border_radius=17,
+                                bgcolor=Theme.ACCENT_PRIMARY,
+                                alignment=ft.Alignment.CENTER,
+                                content=ft.Text(
+                                    user_initials,
+                                    size=12,
+                                    weight=ft.FontWeight.BOLD,
+                                    color=Theme.ACCENT_TEXT,
+                                ),
+                            ),
+                            ft.Column(
+                                spacing=1,
+                                expand=True,
+                                controls=[
+                                    ft.Text(
+                                        user_name,
+                                        size=12,
+                                        weight=ft.FontWeight.BOLD,
+                                        color=Theme.TEXT_PRIMARY,
+                                        max_lines=1,
+                                        overflow=ft.TextOverflow.ELLIPSIS,
+                                    ),
+                                    ft.Text(
+                                        user_sub,
+                                        size=10,
+                                        color=Theme.TEXT_MUTED,
+                                        max_lines=1,
+                                        overflow=ft.TextOverflow.ELLIPSIS,
+                                    ),
+                                ]
+                            ),
+                        ]
+                    ),
+                    ft.Container(
+                        height=34,
+                        border_radius=Theme.RADIUS_PILL,
+                        bgcolor=Theme.BG_ROW,
+                        alignment=ft.Alignment.CENTER,
+                        on_click=lambda e: self._handle_logout(),
+                        ink=True,
+                        content=ft.Row(
+                            alignment=ft.MainAxisAlignment.CENTER,
+                            spacing=6,
+                            controls=[
+                                ft.Icon(ft.Icons.LOGOUT_ROUNDED, size=14, color=Theme.ACCENT_RUST),
+                                ft.Text(
+                                    "Keluar (Logout)",
+                                    size=11,
+                                    weight=ft.FontWeight.BOLD,
+                                    color=Theme.ACCENT_RUST,
+                                ),
+                            ]
+                        )
                     )
                 ]
             )
@@ -187,7 +291,7 @@ class OutfitEngineApp:
                         )
                     ]
                 ),
-                theme_box,
+                profile_box,
             ]
         )
 

@@ -24,6 +24,7 @@ from models.clothing_item import (
     FootwearItem
 )
 from models.outfit import Outfit
+from models.user import User
 
 __all__ = [
     "CATEGORIES",
@@ -43,5 +44,6 @@ __all__ = [
     "BottomItem",
     "OuterItem",
     "FootwearItem",
-    "Outfit"
+    "Outfit",
+    "User"
 ]

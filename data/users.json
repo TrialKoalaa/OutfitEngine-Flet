@@ -1,0 +1,10 @@
+[
+  {
+    "user_id": "USR-DEFAULT",
+    "username": "admin",
+    "full_name": "Pengguna Default",
+    "password_hash": "6ef6b36c5d5dafe2625b6f72113027e76b11b2363803c5bf0878fb3797a5c25b",
+    "salt": "754e5f4d937b9c0a34a90a9902e3cc19",
+    "created_at": "2026-12-01T12:24:21"
+  }
+]

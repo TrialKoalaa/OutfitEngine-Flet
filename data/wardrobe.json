@@ -530,12 +530,12 @@
     "color": "Abu-abu",
     "formality": 2,
     "warmth": 1,
-    "times_worn": 7,
-    "last_worn_date": "2026-11-18",
+    "times_worn": 8,
+    "last_worn_date": "2026-11-30",
     "image_path": null,
     "vibe": "Minimalist / Clean",
     "tags": [],
-    "status": "Clean",
+    "status": "Worn",
     "sleeve_length": "Pendek"
   },
   {
@@ -647,7 +647,8 @@
     "image_path": null,
     "vibe": "Smart Casual",
     "tags": [],
-    "status": "Clean"
+    "status": "Clean",
+    "cut_type": "Panjang"
   },
   {
     "id": "BTM-007",
@@ -662,7 +663,8 @@
     "image_path": null,
     "vibe": "Minimalist / Clean",
     "tags": [],
-    "status": "Clean"
+    "status": "Clean",
+    "cut_type": "Panjang"
   },
   {
     "id": "BTM-008",
@@ -677,7 +679,8 @@
     "image_path": null,
     "vibe": "Smart Casual",
     "tags": [],
-    "status": "Clean"
+    "status": "Clean",
+    "cut_type": "Panjang"
   },
   {
     "id": "BTM-009",
@@ -687,12 +690,13 @@
     "color": "Hitam",
     "formality": 2,
     "warmth": 2,
-    "times_worn": 14,
-    "last_worn_date": "2026-11-23",
+    "times_worn": 15,
+    "last_worn_date": "2026-11-30",
     "image_path": null,
     "vibe": "Streetwear / Kasual",
     "tags": [],
-    "status": "Clean"
+    "status": "Worn",
+    "cut_type": "Panjang"
   },
   {
     "id": "BTM-010",
@@ -707,7 +711,8 @@
     "image_path": null,
     "vibe": "Streetwear / Kasual",
     "tags": [],
-    "status": "Clean"
+    "status": "Clean",
+    "cut_type": "Panjang"
   },
   {
     "id": "BTM-011",
@@ -722,7 +727,8 @@
     "image_path": null,
     "vibe": "Streetwear / Kasual",
     "tags": [],
-    "status": "Clean"
+    "status": "Clean",
+    "cut_type": "Panjang"
   },
   {
     "id": "BTM-012",
@@ -737,7 +743,8 @@
     "image_path": null,
     "vibe": "Streetwear / Kasual",
     "tags": [],
-    "status": "Clean"
+    "status": "Clean",
+    "cut_type": "Panjang"
   },
   {
     "id": "BTM-013",
@@ -752,7 +759,8 @@
     "image_path": null,
     "vibe": "Earth Tone Vibe",
     "tags": [],
-    "status": "Clean"
+    "status": "Clean",
+    "cut_type": "Panjang"
   },
   {
     "id": "BTM-014",
@@ -767,7 +775,8 @@
     "image_path": null,
     "vibe": "Formal Elegan",
     "tags": [],
-    "status": "Clean"
+    "status": "Clean",
+    "cut_type": "Panjang"
   },
   {
     "id": "BTM-015",
@@ -782,7 +791,8 @@
     "image_path": null,
     "vibe": "Smart Casual",
     "tags": [],
-    "status": "Clean"
+    "status": "Clean",
+    "cut_type": "Panjang"
   },
   {
     "id": "BTM-016",
@@ -797,7 +807,8 @@
     "image_path": null,
     "vibe": "Streetwear / Kasual",
     "tags": [],
-    "status": "Clean"
+    "status": "Clean",
+    "cut_type": "Panjang"
   },
   {
     "id": "BTM-017",
@@ -812,7 +823,8 @@
     "image_path": null,
     "vibe": "Minimalist / Clean",
     "tags": [],
-    "status": "Clean"
+    "status": "Clean",
+    "cut_type": "Panjang"
   },
   {
     "id": "BTM-018",
@@ -827,7 +839,8 @@
     "image_path": null,
     "vibe": "Formal Elegan",
     "tags": [],
-    "status": "Clean"
+    "status": "Clean",
+    "cut_type": "Panjang"
   },
   {
     "id": "OUT-005",
@@ -842,7 +855,8 @@
     "image_path": null,
     "vibe": "Formal Elegan",
     "tags": [],
-    "status": "Clean"
+    "status": "Clean",
+    "has_hood": false
   },
   {
     "id": "OUT-006",
@@ -857,7 +871,8 @@
     "image_path": null,
     "vibe": "Smart Casual",
     "tags": [],
-    "status": "Clean"
+    "status": "Clean",
+    "has_hood": false
   },
   {
     "id": "OUT-007",
@@ -872,7 +887,8 @@
     "image_path": null,
     "vibe": "Minimalist / Clean",
     "tags": [],
-    "status": "Clean"
+    "status": "Clean",
+    "has_hood": false
   },
   {
     "id": "OUT-008",
@@ -887,7 +903,8 @@
     "image_path": null,
     "vibe": "Streetwear / Kasual",
     "tags": [],
-    "status": "Clean"
+    "status": "Clean",
+    "has_hood": false
   },
   {
     "id": "OUT-009",
@@ -902,7 +919,8 @@
     "image_path": null,
     "vibe": "Streetwear / Kasual",
     "tags": [],
-    "status": "Clean"
+    "status": "Clean",
+    "has_hood": false
   },
   {
     "id": "OUT-010",
@@ -917,7 +935,8 @@
     "image_path": null,
     "vibe": "Streetwear / Kasual",
     "tags": [],
-    "status": "Clean"
+    "status": "Clean",
+    "has_hood": false
   },
   {
     "id": "OUT-011",
@@ -932,7 +951,8 @@
     "image_path": null,
     "vibe": "Earth Tone Vibe",
     "tags": [],
-    "status": "Clean"
+    "status": "Clean",
+    "has_hood": false
   },
   {
     "id": "OUT-012",
@@ -947,7 +967,8 @@
     "image_path": null,
     "vibe": "Streetwear / Kasual",
     "tags": [],
-    "status": "Clean"
+    "status": "Clean",
+    "has_hood": false
   },
   {
     "id": "OUT-013",
@@ -962,7 +983,8 @@
     "image_path": null,
     "vibe": "Smart Casual",
     "tags": [],
-    "status": "Clean"
+    "status": "Clean",
+    "has_hood": false
   },
   {
     "id": "SHO-006",
@@ -1092,12 +1114,12 @@
     "color": "Abu-abu",
     "formality": 1,
     "warmth": 1,
-    "times_worn": 14,
-    "last_worn_date": "2026-11-23",
+    "times_worn": 15,
+    "last_worn_date": "2026-11-30",
     "image_path": null,
     "vibe": "Streetwear / Kasual",
     "tags": [],
-    "status": "Clean"
+    "status": "Worn"
   },
   {
     "id": "SHO-015",

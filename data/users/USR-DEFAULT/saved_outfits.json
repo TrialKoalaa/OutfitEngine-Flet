@@ -1,0 +1,69 @@
+[
+  {
+    "id": "OUTFIT-261130134036",
+    "name": "Kaos Polos + Jogger/Cargo",
+    "top_id": "ITEM-261124-29F92",
+    "bottom_id": "BTM-005",
+    "footwear_id": "ITEM-261126-23675",
+    "outer_id": null,
+    "accessory_ids": [],
+    "score": 100.0,
+    "score_breakdown": {
+      "color_feedback": "Kombinasi warna sangat harmonis dan berkelas.",
+      "event_feedback": "Sesuai agenda Kuliah Santai",
+      "formality_score": 100.0,
+      "badges": [
+        "✓ Cocok Kuliah Santai"
+      ]
+    },
+    "criteria_badges": [
+      "✓ Cocok Kuliah Santai"
+    ]
+  },
+  {
+    "id": "OUTFIT-261130143106",
+    "name": "Batik + Celana Bahan/Formal",
+    "top_id": "TOP-005",
+    "bottom_id": "BTM-015",
+    "footwear_id": "SHO-011",
+    "outer_id": null,
+    "accessory_ids": [],
+    "score": 100.0,
+    "score_breakdown": {
+      "color_feedback": "Kombinasi warna sangat harmonis dan berkelas.",
+      "event_feedback": "Sesuai agenda Acara Formal / Wisuda / Sidang",
+      "formality_score": 100.0,
+      "badges": [
+        "✓ Cocok Acara Formal / Wisuda / Sidang",
+        "✓ Earth Tone"
+      ]
+    },
+    "criteria_badges": [
+      "✓ Cocok Acara Formal / Wisuda / Sidang",
+      "✓ Earth Tone"
+    ]
+  },
+  {
+    "id": "OUTFIT-261130143111",
+    "name": "Kemeja Formal + Celana Bahan/Formal (Blazer)",
+    "top_id": "TOP-003",
+    "bottom_id": "BTM-003",
+    "footwear_id": "SHO-010",
+    "outer_id": "OUT-005",
+    "accessory_ids": [],
+    "score": 99.6,
+    "score_breakdown": {
+      "color_feedback": "Kombinasi warna sangat harmonis dan berkelas.",
+      "event_feedback": "Sesuai agenda Acara Formal / Wisuda / Sidang",
+      "formality_score": 100.0,
+      "badges": [
+        "✓ Cocok Acara Formal / Wisuda / Sidang",
+        "✓ Earth Tone"
+      ]
+    },
+    "criteria_badges": [
+      "✓ Cocok Acara Formal / Wisuda / Sidang",
+      "✓ Earth Tone"
+    ]
+  }
+]

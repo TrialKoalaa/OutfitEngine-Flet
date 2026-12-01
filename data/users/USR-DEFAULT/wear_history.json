@@ -1,0 +1,71 @@
+[
+  {
+    "id": "LOG-01",
+    "date": "2026-11-20",
+    "outfit_name": "Kuliah Santai Senin",
+    "top": {
+      "name": "Kaos Putih Polos Heavyweight",
+      "color": "Putih"
+    },
+    "bottom": {
+      "name": "Celana Jeans Denim Biru",
+      "color": "Denim/Biru"
+    },
+    "outer": {
+      "name": "Jaket Denim Biru Klasik",
+      "color": "Denim/Biru"
+    },
+    "footwear": {
+      "name": "Sneakers Putih Kulit Kasual",
+      "color": "Putih"
+    },
+    "score": 94.0,
+    "notes": "Rekomendasi kriteria Smart Casual"
+  },
+  {
+    "id": "LOG-02",
+    "date": "2026-11-22",
+    "outfit_name": "Nongkrong Malam Rabu",
+    "top": {
+      "name": "Kaos Hitam Oversized",
+      "color": "Hitam"
+    },
+    "bottom": {
+      "name": "Celana Chino Slim Khaki",
+      "color": "Khaki"
+    },
+    "outer": {
+      "name": "Hoodie Pullover Abu-abu Misty",
+      "color": "Abu-abu"
+    },
+    "footwear": {
+      "name": "Sneakers Canvas Hitam Low",
+      "color": "Hitam"
+    },
+    "score": 90.0,
+    "notes": "Rekomendasi kriteria Streetwear"
+  },
+  {
+    "id": "LOG-261130142623",
+    "date": "2026-11-30",
+    "outfit_name": "Polo Shirt + Celana Jeans",
+    "top": {
+      "id": "TOP-020",
+      "name": "Kaos Polo Abu-abu Melange",
+      "color": "Abu-abu"
+    },
+    "bottom": {
+      "id": "BTM-009",
+      "name": "Celana Jeans Slim Hitam Pekat",
+      "color": "Hitam"
+    },
+    "footwear": {
+      "id": "SHO-014",
+      "name": "Sepatu Running / Sport Abu-abu",
+      "color": "Abu-abu"
+    },
+    "outer": null,
+    "score": 100.0,
+    "notes": "Dipakai dari rekomendasi kriteria"
+  }
+]

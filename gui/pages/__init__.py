@@ -8,6 +8,7 @@ from gui.pages.wardrobe_page import WardrobePage
 from gui.pages.studio_page import StudioPage
 from gui.pages.saved_outfits_page import SavedOutfitsPage
 from gui.pages.analytics_page import AnalyticsPage
+from gui.pages.login_page import LoginPage
 
 __all__ = [
     "DashboardPage",
@@ -15,5 +16,6 @@ __all__ = [
     "WardrobePage",
     "StudioPage",
     "SavedOutfitsPage",
-    "AnalyticsPage"
+    "AnalyticsPage",
+    "LoginPage"
 ]
