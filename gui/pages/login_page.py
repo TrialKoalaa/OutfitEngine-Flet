@@ -100,9 +100,9 @@ class LoginPage(ft.Container):
 
         # Showcase ilustrasi abstrak Capsule Wardrobe & Smart Travel
         left_illustration = ft.Container(
-            width=136,
-            height=136,
-            border_radius=12,
+            width=142,
+            height=142,
+            border_radius=14,
             bgcolor="#EFECE6",
             alignment=ft.Alignment.CENTER,
             content=ft.Column(
@@ -110,9 +110,9 @@ class LoginPage(ft.Container):
                 horizontal_alignment=ft.CrossAxisAlignment.CENTER,
                 spacing=8,
                 controls=[
-                    ft.Icon(ft.Icons.CHECKROOM_ROUNDED, size=44, color=NAVY_PRIMARY),
-                    ft.Container(width=52, height=3, border_radius=2, bgcolor=COGNAC),
-                    ft.Text("72 BUSANA", size=10, weight=ft.FontWeight.BOLD, color=INK_SECONDARY),
+                    ft.Icon(ft.Icons.CHECKROOM_ROUNDED, size=46, color=NAVY_PRIMARY),
+                    ft.Container(width=56, height=3, border_radius=2, bgcolor=COGNAC),
+                    ft.Text("72 BUSANA", size=10.5, weight=ft.FontWeight.BOLD, color=INK_SECONDARY),
                 ],
             ),
         )
@@ -120,6 +120,7 @@ class LoginPage(ft.Container):
         highlight_cards = ft.Column(
             expand=True,
             spacing=10,
+            horizontal_alignment=ft.CrossAxisAlignment.STRETCH,
             controls=[
                 ft.Container(
                     border_radius=10,
@@ -129,8 +130,9 @@ class LoginPage(ft.Container):
                     content=ft.Column(
                         spacing=2,
                         controls=[
-                            ft.Text("CAPSULE READY", size=9, weight=ft.FontWeight.BOLD, color=COGNAC_LIGHT),
-                            ft.Text("Ringkas di Koper", size=13, weight=ft.FontWeight.W_600, color="#FFFFFF"),
+                            ft.Text("CAPSULE READY", size=9.5, weight=ft.FontWeight.BOLD, color=COGNAC_LIGHT),
+                            ft.Text("Ringkas di Koper", size=13.5, weight=ft.FontWeight.W_600, color="#FFFFFF"),
+                            ft.Text("Kombinasi efisien untuk tiap agenda", size=10.5, color="#9FB0C8"),
                         ],
                     ),
                 ),
@@ -141,8 +143,9 @@ class LoginPage(ft.Container):
                     content=ft.Column(
                         spacing=2,
                         controls=[
-                            ft.Text("SMART TRAVEL", size=9, weight=ft.FontWeight.BOLD, color=NAVY_PRIMARY),
-                            ft.Text("Tepat di Setiap Cuaca", size=13, weight=ft.FontWeight.W_600, color="#FFFFFF"),
+                            ft.Text("SMART TRAVEL", size=9.5, weight=ft.FontWeight.BOLD, color=NAVY_PRIMARY),
+                            ft.Text("Tepat di Setiap Cuaca", size=13.5, weight=ft.FontWeight.W_600, color="#FFFFFF"),
+                            ft.Text("Adaptif suhu ruangan AC & luar ruang", size=10.5, color="#F7EFE7"),
                         ],
                     ),
                 ),
@@ -153,7 +156,7 @@ class LoginPage(ft.Container):
             border_radius=16,
             bgcolor=NAVY_SECONDARY,
             border=ft.Border.all(1, NAVY_BORDER),
-            padding=20,
+            padding=18,
             content=ft.Row(
                 spacing=16,
                 vertical_alignment=ft.CrossAxisAlignment.CENTER,
@@ -161,18 +164,71 @@ class LoginPage(ft.Container):
             ),
         )
 
+        # Highlight 3 Fitur Utama (mengisi area tengah-bawah agar proporsional)
+        def feature_row(icon_data, title: str, desc: str) -> ft.Container:
+            return ft.Container(
+                border_radius=12,
+                bgcolor="#202D44",
+                border=ft.Border.all(1, "#2F405F"),
+                padding=ft.Padding.symmetric(horizontal=14, vertical=10),
+                content=ft.Row(
+                    spacing=12,
+                    vertical_alignment=ft.CrossAxisAlignment.CENTER,
+                    controls=[
+                        ft.Container(
+                            width=34,
+                            height=34,
+                            border_radius=10,
+                            bgcolor=NAVY_PRIMARY,
+                            alignment=ft.Alignment.CENTER,
+                            content=ft.Icon(icon_data, size=17, color=COGNAC_LIGHT),
+                        ),
+                        ft.Column(
+                            spacing=2,
+                            expand=True,
+                            controls=[
+                                ft.Text(title, size=12, weight=ft.FontWeight.W_600, color="#FFFFFF"),
+                                ft.Text(desc, size=10.5, color="#9FB0C8"),
+                            ],
+                        ),
+                    ],
+                ),
+            )
+
+        feature_list = ft.Column(
+            spacing=8,
+            horizontal_alignment=ft.CrossAxisAlignment.STRETCH,
+            controls=[
+                feature_row(
+                    ft.Icons.AUTO_AWESOME_ROUNDED,
+                    "Rekomendasi Cerdas 4 Pilar",
+                    "Menilai kesesuaian acara, palet warna, suhu, & harmoni estetika.",
+                ),
+                feature_row(
+                    ft.Icons.STYLER_OUTLINED,
+                    "Studio Manekin Mix & Match",
+                    "Eksperimen padu-padan visual dan lihat skor gaya secara real-time.",
+                ),
+                feature_row(
+                    ft.Icons.INSIGHTS_ROUNDED,
+                    "Rotasi & Analitik Lemari",
+                    "Pantau frekuensi pemakaian agar seluruh koleksi baju termanfaatkan.",
+                ),
+            ],
+        )
+
         bottom_copy = ft.Column(
             spacing=6,
             controls=[
                 ft.Text(
                     "Kemas lebih ringan,\ntampil siap di setiap destinasi.",
-                    size=22,
+                    size=21,
                     weight=ft.FontWeight.BOLD,
                     color="#FFFFFF",
                 ),
                 ft.Text(
                     "Pendamping perjalanan desktop untuk mengatur lemari dan rekomendasi OOTD Anda secara terstruktur.",
-                    size=12,
+                    size=11.5,
                     color="#9FB0C8",
                 ),
             ],
@@ -183,13 +239,18 @@ class LoginPage(ft.Container):
             margin=ft.Margin.only(left=18, top=18, bottom=18, right=6),
             border_radius=20,
             bgcolor=NAVY_PRIMARY,
-            padding=32,
+            padding=30,
             content=ft.Column(
                 expand=True,
                 alignment=ft.MainAxisAlignment.SPACE_BETWEEN,
+                horizontal_alignment=ft.CrossAxisAlignment.STRETCH,
                 controls=[
-                    ft.Column(spacing=10, controls=[brand_row, tagline]),
-                    showcase_box,
+                    ft.Column(spacing=8, controls=[brand_row, tagline]),
+                    ft.Column(
+                        spacing=14,
+                        horizontal_alignment=ft.CrossAxisAlignment.STRETCH,
+                        controls=[showcase_box, feature_list],
+                    ),
                     bottom_copy,
                 ],
             ),
