@@ -115,13 +115,33 @@ class DataManager:
         return False
 
     def delete_item(self, item_id: str) -> bool:
-        """Menghapus pakaian dari lemari berdasarkan ID."""
+        """Menghapus pakaian dari lemari berdasarkan ID dan membersihkan foto lokal milik user."""
         items = self.load_wardrobe()
-        initial_count = len(items)
-        items = [item for item in items if item.id != item_id]
-        if len(items) < initial_count:
-            return self.save_wardrobe(items)
-        return False
+        target_item = next((item for item in items if item.id == item_id), None)
+        if not target_item:
+            return False
+
+        remaining_items = [item for item in items if item.id != item_id]
+        if not self.save_wardrobe(remaining_items):
+            return False
+
+        # Hapus file gambar hanya jika berada di folder gambar privat user & tidak dipakai item lain
+        if target_item.image_path and self.images_dir != self.shared_images_dir:
+            still_used = any(i.image_path == target_item.image_path for i in remaining_items)
+            if not still_used:
+                candidate = (
+                    target_item.image_path
+                    if os.path.isabs(target_item.image_path)
+                    else os.path.join(self.base_dir, target_item.image_path)
+                )
+                abs_candidate = os.path.abspath(candidate)
+                abs_user_images = os.path.abspath(self.images_dir)
+                if abs_candidate.startswith(abs_user_images + os.sep) and os.path.exists(abs_candidate):
+                    try:
+                        os.remove(abs_candidate)
+                    except OSError:
+                        pass
+        return True
 
     def get_item_by_id(self, item_id: str) -> Optional[ClothingItem]:
         """Mencari satu pakaian berdasarkan ID."""
@@ -156,8 +176,8 @@ class DataManager:
 
     def save_image_file(self, source_path: str) -> Optional[str]:
         """
-        Menyalin file gambar ke folder data/images/
-        dan mengembalikan path lengkapnya.
+        Menyalin file gambar ke folder images aktif (per-user atau data/images/)
+        dan mengembalikan path relatif terhadap direktori root proyek agar portabel.
         """
         if not source_path or not os.path.exists(source_path):
             return None
@@ -168,7 +188,7 @@ class DataManager:
             filename = f"img_{datetime.now().strftime('%Y%m%d_%H%M%S')}_{uuid.uuid4().hex[:6]}{ext}"
             dest_path = os.path.join(self.images_dir, filename)
             shutil.copy2(source_path, dest_path)
-            return dest_path
+            return os.path.relpath(dest_path, self.base_dir).replace("\\", "/")
         except Exception as e:
             print(f"[Error] Gagal menyalin gambar: {e}")
             return None

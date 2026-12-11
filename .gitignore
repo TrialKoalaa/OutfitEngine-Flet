@@ -49,3 +49,6 @@ desktop.ini
 # Flet build artifacts
 build/
 dist/
+
+# Local runtime session
+data/session.json

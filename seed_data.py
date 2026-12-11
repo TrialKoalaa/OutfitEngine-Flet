@@ -1,13 +1,17 @@
 """
-seed_data.py — Script untuk mengisi katalog pakaian bawaan OutfitEngine.
-Katalog ini sudah dikurasi langsung oleh tim pengembang (bukan diinput manual oleh user).
-Kalian bisa menambahkan file foto kalian ke folder data/images/ dan mengaitkan path-nya di sini!
-Jalankan dengan:
-    python seed_data.py
+seed_data.py — Utilitas pengisi / reset katalog awal OutfitEngine (Outfit Journey).
+
+Perilaku default (`python seed_data.py`):
+- Menggunakan katalog kurasi 72 item di `data/wardrobe.json` sebagai template master
+  (tidak menimpanya!) untuk mereset penyimpanan akun default (`USR-DEFAULT`) dan tamu (`USR-GUEST`).
+- Jika `data/wardrobe.json` belum ada / kosong, atau dijalankan dengan flag `--minimal`,
+  script akan membuat 20 item kurasi dasar sebagai fallback.
 """
 
-import sys
+import json
 import os
+import shutil
+import sys
 from datetime import datetime, timedelta
 
 PROJECT_ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -15,16 +19,13 @@ if PROJECT_ROOT not in sys.path:
     sys.path.insert(0, PROJECT_ROOT)
 
 from models import TopItem, BottomItem, OuterItem, FootwearItem
+from services.auth_service import AuthService
 from services.data_manager import DataManager
 
 
-def seed():
-    dm = DataManager(PROJECT_ROOT)
-    today = datetime.now().date()
-
-    print("🌱 Memulai pengisian katalog pakaian kurasi OutfitEngine...")
-
-    curated_items = [
+def _build_minimal_items(today):
+    """Membangun 20 item kurasi minimal sebagai fallback jika template 72 item belum tersedia."""
+    return [
         # ── ATASAN (TOPS) ──
         TopItem(
             item_id="TOP-001",
@@ -254,10 +255,32 @@ def seed():
         ),
     ]
 
-    dm.save_wardrobe(curated_items)
-    print(f"✅ Berhasil memuat {len(curated_items)} pakaian kurasi ke data/wardrobe.json!")
 
-    # Buat beberapa riwayat pemakaian OOTD
+def seed(use_minimal: bool = False) -> None:
+    dm = DataManager(PROJECT_ROOT)
+    today = datetime.now().date()
+
+    print("🌱 Memulai sinkronisasi / reset katalog Outfit Journey...")
+
+    # 1. Pastikan template master data/wardrobe.json tersedia (jangan timpa katalog 72 item kecuali --minimal)
+    existing_template = dm.load_wardrobe()
+    if use_minimal or not existing_template:
+        curated_items = _build_minimal_items(today)
+        dm.save_wardrobe(curated_items)
+        total_items = len(curated_items)
+        print(f"✅ Berhasil membuat {total_items} pakaian kurasi minimal ke data/wardrobe.json!")
+    else:
+        total_items = len(existing_template)
+        print(f"ℹ️ Menggunakan katalog master bawaan ({total_items} item) di data/wardrobe.json.")
+
+    # 2. Reset katalog akun Default (admin) & Mode Tamu dari template master
+    for target_uid in (AuthService.DEFAULT_USER_ID, AuthService.GUEST_USER_ID):
+        user_dir = os.path.join(dm.data_dir, "users", target_uid)
+        os.makedirs(os.path.join(user_dir, "images"), exist_ok=True)
+        shutil.copy2(dm.template_wardrobe_file, os.path.join(user_dir, "wardrobe.json"))
+        print(f"✅ Katalog {target_uid} disinkronkan ({total_items} item).")
+
+    # 3. Buat 2 catatan riwayat OOTD awal untuk template & USR-DEFAULT jika belum ada / saat reset
     dummy_history = [
         {
             "id": "LOG-01",
@@ -284,16 +307,16 @@ def seed():
     ]
 
     try:
-        import json
-        with open(dm.history_file, "w", encoding="utf-8") as f:
-            json.dump(dummy_history, f, indent=2, ensure_ascii=False)
-        print("✅ Berhasil membuat 2 catatan riwayat OOTD ke data/wear_history.json!")
-    except Exception as e:
-        print(f"Gagal menulis riwayat dummy: {e}")
+        default_history = os.path.join(dm.data_dir, "users", AuthService.DEFAULT_USER_ID, "wear_history.json")
+        for hist_path in (dm.history_file, default_history):
+            with open(hist_path, "w", encoding="utf-8") as f:
+                json.dump(dummy_history, f, indent=2, ensure_ascii=False)
+        print("✅ Berhasil menyinkronkan 2 catatan riwayat OOTD awal.")
+    except OSError as e:
+        print(f"[Error] Gagal menulis riwayat dummy: {e}")
 
-    print("\n🎉 Sukses! Katalog pakaian kurasi telah diperbarui tanpa status laundry.")
-    print("Sekarang pengguna bisa langsung memilih kriteria dan menikmati rekomendasi cerdas.")
+    print("\n🎉 Selesai! Katalog pakaian Outfit Journey siap digunakan.")
 
 
 if __name__ == "__main__":
-    seed()
+    seed(use_minimal="--minimal" in sys.argv)

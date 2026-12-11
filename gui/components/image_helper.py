@@ -3,26 +3,42 @@ gui/components/image_helper.py — Utilitas penanganan dan pemuatan gambar untuk
 """
 
 import os
-from typing import Optional, Tuple
+from typing import Optional
 import flet as ft
 from gui.theme import Theme
+
+
+PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 
 def resolve_image_path(image_path: Optional[str]) -> Optional[str]:
     """
     Memeriksa keberadaan file gambar di disk dan mengembalikan path absolut yang valid.
+    Mendukung path relatif terhadap root proyek, path absolut valid, maupun fallback path lama.
     """
     if not image_path:
         return None
 
-    # Jika path relatif, periksa terhadap direktori kerja saat ini
-    if os.path.exists(image_path):
-        return os.path.abspath(image_path)
+    normalized = image_path.replace("\\", os.sep).replace("/", os.sep)
 
-    # Periksa relatif terhadap parent direktori jika ada
-    alt_path = os.path.join(os.getcwd(), image_path)
-    if os.path.exists(alt_path):
-        return alt_path
+    # 1. Jika path langsung ditemukan (absolut atau relatif terhadap CWD)
+    if os.path.exists(normalized):
+        return os.path.abspath(normalized)
+
+    # 2. Periksa relatif terhadap root proyek (portabel antar komputer)
+    project_path = os.path.join(PROJECT_ROOT, normalized)
+    if os.path.exists(project_path):
+        return os.path.abspath(project_path)
+
+    # 3. Fallback untuk path absolut lama dari perangkat lain yang mengandung segmen 'data/'
+    lower_norm = normalized.lower()
+    marker = f"{os.sep}data{os.sep}"
+    if marker in lower_norm:
+        idx = lower_norm.rfind(marker)
+        rel_from_data = normalized[idx + 1:]
+        fallback_path = os.path.join(PROJECT_ROOT, rel_from_data)
+        if os.path.exists(fallback_path):
+            return os.path.abspath(fallback_path)
 
     return None
 
@@ -76,13 +92,3 @@ def build_item_visual(
                 text_align=ft.TextAlign.CENTER,
             ),
         )
-
-
-def load_ctk_image(image_path: Optional[str], size: Tuple[int, int] = (120, 120), corner_radius: int = 0):
-    """
-    Compatibility wrapper jika ada pemanggilan lama. Mengembalikan ft.Image jika path valid.
-    """
-    resolved = resolve_image_path(image_path)
-    if resolved:
-        return ft.Image(src=resolved, width=size[0], height=size[1], fit=ft.BoxFit.COVER)
-    return None

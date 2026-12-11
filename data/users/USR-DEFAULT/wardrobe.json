@@ -325,7 +325,7 @@
     "warmth": 1,
     "times_worn": 0,
     "last_worn_date": null,
-    "image_path": "d:\\MATERI KULIAH\\PEMROGRAMAN DASAR\\PROJEK UAS\\OutfitEngine FLET\\data\\images\\img_20261124_140809_7f3b15.jpg",
+    "image_path": "data/images/img_20261124_140809_7f3b15.jpg",
     "vibe": "Streetwear / Kasual",
     "tags": [],
     "status": "Clean",
@@ -341,7 +341,7 @@
     "warmth": 2,
     "times_worn": 0,
     "last_worn_date": null,
-    "image_path": "d:\\MATERI KULIAH\\PEMROGRAMAN DASAR\\PROJEK UAS\\OutfitEngine FLET\\data\\images\\img_20261126_141302_1cd5eb.jpg",
+    "image_path": "data/images/img_20261126_141302_1cd5eb.jpg",
     "vibe": "Streetwear / Kasual",
     "tags": [],
     "status": "Clean"
