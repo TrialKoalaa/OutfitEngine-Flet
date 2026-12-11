@@ -1,87 +1,56 @@
-# 🎨 OutfitEngine — UI/UX Design System & Prototipe (Figcraft x Antigravity)
+# 🎨 Outfit Journey (OutfitEngine) — UI/UX Design System & Visual Screens
 
-Dokumen ini menjelaskan integrasi antara **Antigravity** dan **Figcraft MCP** dalam merancang UI/UX komprehensif untuk aplikasi desktop **OutfitEngine**.
-
----
-
-## 🌟 Arsitektur Integrasi Antigravity & Figcraft
-
-```
-┌────────────────────────────────┐            ┌────────────────────────────────┐
-│          Antigravity           │  JSON-RPC   │          Figcraft MCP          │
-│   (AI Orchestrator & Engine)   │ ──────────> │   (Headless Design Engine)     │
-│  - Analisis Kode & Theme.py    │ <────────── │  - Scene Graph / Canvas Engine │
-│  - Generasi UI Batch & Tokens  │             │  - Auto-Layout & Node Render   │
-└────────────────────────────────┘            └────────────────────────────────┘
-                                                               │
-                                         ┌─────────────────────┴────────────────────┐
-                                         ▼                                          ▼
-                         ┌───────────────────────────────┐          ┌───────────────────────────────┐
-                         │   File Desain Master (.fig)   │          │  High-Res Render Visual (PNG) │
-                         │ - outfit_engine_ui.figcraft   │          │ - screen1_criteria.png        │
-                         │ - outfit_engine_ui.fig (Figma)│          │ - screen2_studio.png          │
-                         │                               │          │ - screen3_wardrobe.png        │
-                         │                               │          │ - design_system.png           │
-                         │                               │          │ - full_ui_overview.png        │
-                         └───────────────────────────────┘          └───────────────────────────────┘
-```
-
-1. **Sinkronisasi Design Tokens**: Nilai warna, radius sudut, dan tipografi diekstrak secara presisi dari file konfigurasi `gui/theme.py` ke dalam node-node Figcraft.
-2. **Programmatic Canvas Construction**: Seluruh frame, layout auto-spacing, card container, tombol, dan chip selektor dibangun secara deterministik menggunakan tool `batch` Figcraft engine.
-3. **Multi-Format Export**: Desain dapat diekspor ke `.figcraft` (format native Figcraft), `.fig` (format standar Figma untuk kolaborasi tim), dan `.png` (high-fidelity visual preview).
+Dokumen ini mendokumentasikan sistem desain terbaru **Outfit Journey** (*Warm Ivory Canvas & Soft Pastel Aesthetic* untuk ruang kerja utama + *Editorial Split-Screen* untuk halaman autentikasi), yang seluruh tokennya tersinkronisasi 1:1 dengan [gui/theme.py](../gui/theme.py) dan [design_tokens.json](design_tokens.json).
 
 ---
 
-## 📐 Daftar Layar & Komponen yang Telah Dibuat
+## 🎨 Token Desain Utama
 
-### 1. 🎯 Screen 1: Rekomendasi Berbasis Kriteria (`screen1_criteria.png`)
-* **Sidebar Navigasi**: Logo brand, menu dengan status aktif pada *Cari Kriteria*, dan indikator status katalog bawaan.
-* **Filter Criteria Card**: Selektor chip interaktif multi-kategori (Agenda, Gaya/Vibe, Palet Warna, Outer, dan Cuaca/Suhu).
-* **CTA Button**: Tombol *⚡ RACIK REKOMENDASI TERBAIK* dengan aksen Sand Gold.
-* **Match Result Card**: Skor kesesuaian (*⭐ 98% Match*), rincian outfit (Outer, Atasan, Bawahan, Sepatu), dan tombol aksi (*❤️ Simpan*, *🪄 Edit Studio*, *✨ Pakai Hari Ini*).
+### 1. Ruang Kerja Utama (`Theme` di `gui/theme.py`)
+* **Canvas & Surfaces:**
+  - `BG_ROOT`: `#FAF8F5` (*Warm Ivory Canvas*)
+  - `BG_SIDEBAR`: `#F3EFE8` (*Soft Cream*)
+  - `BG_CARD`: `#FFFFFF` (*Crisp Pure White*)
+  - `BG_CARD_ALT`: `#F7F5F0` (*Warm Subtle Surface*)
+  - `BG_ROW`: `#FAF8F4` (*Inner Row Surface*)
+  - `BG_INPUT`: `#F4F1EA` (*Input Surface*)
+* **Brand & Semantic Accents:**
+  - `ACCENT_PRIMARY`: `#1E293B` (*Deep Slate Navy*)
+  - `ACCENT_GOLD`: `#C5A070` (*Sand Gold / Camel*)
+  - `ACCENT_TERRACOTTA`: `#D97757` (*Warm Terracotta*)
+  - `ACCENT_SAGE`: `#2D7A32` (*Fresh Sage Green*)
+  - `ACCENT_RUST`: `#C85A5A` (*Coral Rust / Danger*)
+* **Pastel Status Cards:**
+  - Total / Clean: BG `#EAF2F8`, Text `#3E7B99`, Border `#D0E4F0`
+  - Atasan / Worn: BG `#FEF5E7`, Text `#C97A24`, Border `#FCE4C3`
+  - Bawahan / Alert: BG `#FDEBEB`, Text `#C85A5A`, Border `#F8D1D1`
+  - Rewear / Ready: BG `#EAF7EE`, Text `#2D7A32`, Border `#CCEBD3`
+* **Typography & Radii:**
+  - Font: `Segoe UI, Roboto, Helvetica, sans-serif`
+  - Text Colors: `TEXT_PRIMARY` `#1E242B`, `TEXT_MUTED` `#6B7280`, `TEXT_FAINT` `#9CA3AF`
+  - Radii: `RADIUS_CARD = 18px`, `RADIUS_PILL = 24px`, `RADIUS_SM = 10px`
 
-### 2. 🪄 Screen 2: Mix & Match Studio (`screen2_studio.png`)
-* **Carousel Component Selectors**: Wadah 4 slot pakaian bertingkat dengan tombol navigasi geser (`◀` dan `▶`).
-* **Live Score Gauge**: Lingkaran/kotak indikator keserasian *real-time* (96% Sangat Serasi).
-* **Parameter Breakdown**: Metrik analisis palet warna, kesesuaian gaya, dan lapisan suhu.
-* **Komposisi Warna**: Swatch palet warna OOTD aktif.
-
-### 3. 👗 Screen 3: Katalog Lemari Pakaian (`screen3_wardrobe.png`)
-* **Filter & Search Bar**: Input pencarian cepat, tab kategori (*Semua, Atasan, Bawahan, Outer, Sepatu*), dan tombol aksi *+ Tambah Busana*.
-* **Grid 6-Card Responsive**: Kartu pakaian estetik lengkap dengan thumbnail ikon, badge kategori, badge gaya, judul, bahan/warna, dan riwayat pemakaian (*MVP Badge*).
-
-### 4. 🎨 Frame 4: Design System & Tokens (`design_system.png`)
-* **Color Palette Swatches**:
-  - `BG_ROOT`: Deep Espresso (`#141210`)
-  - `BG_SIDEBAR`: Warm Mocha (`#1D1916`)
-  - `BG_CARD`: Warm Charcoal (`#25201C`)
-  - `ACCENT_PRIMARY`: Sand Gold (`#C5A070`)
-  - `ACCENT_TERRACOTTA`: Terracotta (`#D97757`)
-  - `ACCENT_SAGE`: Sage Green (`#6B9080`)
-  - `TEXT_PRIMARY`: Linen Cream (`#F7F4EF`)
-  - `TEXT_MUTED`: Warm Gray (`#A89F91`)
-* **Typography Scale**: Display Header (22px Bold), Section Title (18px Bold), Item Title (14px SemiBold), Body Description (12px Regular), Micro Badge (10px Bold).
-* **Core Primitives**: Interactive Tag Chips, Button Hierarchy (Primary, Secondary, Outline Accent, Success, Danger), Score Banners, dan Status Pills.
-
----
-
-## 📁 File Aset yang Tersimpan di Folder `design/`
-
-| Nama File | Format | Keterangan |
-|---|---|---|
-| `outfit_engine_ui.figcraft` | `.figcraft` | Dokumen proyek desain native Figcraft |
-| `outfit_engine_ui.fig` | `.fig` | File standar Figma (bisa langsung di-import ke [Figma.com](https://figma.com)) |
-| `screen1_criteria.png` | `.png` | Screenshot visual Layar Rekomendasi Kriteria |
-| `screen2_studio.png` | `.png` | Screenshot visual Layar Mix & Match Studio |
-| `screen3_wardrobe.png` | `.png` | Screenshot visual Layar Katalog Lemari |
-| `design_system.png` | `.png` | Screenshot visual Design System & Color Tokens |
-| `full_ui_overview.png` | `.png` | Render seluruh kanvas kerja dalam 1 tampilan penuh |
+### 2. Halaman Autentikasi (`LoginTheme` di `gui/theme.py`)
+* **Konsep Editorial Split-Screen:** Panel kiri (`52%`) bernuansa *Deep Navy* (`#1B263B`, `#24324C`, aksen *Cognac* `#B87D4B`) dan panel kanan (`48%`) bernuansa *Warm Alabaster* (`#F7F5F0`, permukaan `#FFFFFF`).
+* **Responsif:** Panel editorial kiri otomatis disembunyikan dan digantikan header brand ringkas apabila lebar jendela `< 900 px`.
 
 ---
 
-## 🚀 Cara Mengimpor ke Figma
+## 📐 Daftar Layar & Aset Visual
 
-1. Buka browser dan login ke akun [Figma](https://figma.com).
-2. Di dashboard Figma, klik tombol **Import file** di kanan atas.
-3. Pilih file: `OutfitEngine/design/outfit_engine_ui.fig`.
-4. Seluruh frame, teks, komponen, dan warna dari OutfitEngine akan langsung terbuka dan siap diedit di Figma!
+| Nama File | Keterangan |
+| :--- | :--- |
+| `screen0_login.png` | Layar Autentikasi **Editorial Split-Screen** (Masuk, Daftar Akun 2-kolom, & Mode Tamu) |
+| `screen4_dashboard.png` | **Dashboard & OOTD Planner** (4 kartu metrik pastel + Today's Outfit Planner + Preview) |
+| `screen1_criteria.png` | **Smart Recommender** (4 pilar pill chips: Acara, Palet Warna, Outer, Suhu + Top-5 Lookbook) |
+| `screen2_studio.png` | **Mix & Match Studio** (4 slot manekin vertikal + *Live Style Evaluator* & pemilih acara) |
+| `screen3_wardrobe.png` | **Wardrobe Lemari** (Pencarian cepat, filter kategori pil, & grid kartu katalog 72 item) |
+| `design_system.png` | Ringkasan **Design System & Tokens** (`Theme`, `LoginTheme`, tipografi, & komponen inti) |
+| `full_ui_overview.png` | Kanvas komposit yang menampilkan seluruh 6 layar dan Design System dalam 1 gambar |
+| `design_tokens.json` | Ekspor token desain terstruktur (JSON) yang sinkron dengan `gui/theme.py` |
+
+---
+
+## 🖼️ Pratinjau Kanvas Lengkap
+
+![Full UI Overview](full_ui_overview.png)

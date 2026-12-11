@@ -1,0 +1,69 @@
+{
+  "name": "Outfit Journey Design System",
+  "version": "2.0.0",
+  "source": "gui/theme.py",
+  "mainTheme": {
+    "description": "Warm Ivory Canvas & Modern Soft Pastel Aesthetic",
+    "backgrounds": {
+      "BG_ROOT": "#FAF8F5",
+      "BG_SIDEBAR": "#F3EFE8",
+      "BG_CARD": "#FFFFFF",
+      "BG_CARD_ALT": "#F7F5F0",
+      "BG_ROW": "#FAF8F4",
+      "BG_INPUT": "#F4F1EA"
+    },
+    "borders": {
+      "BORDER_SUBTLE": "#ECE7DE",
+      "BORDER_ACCENT": "#D9D2C5"
+    },
+    "accents": {
+      "ACCENT_PRIMARY": "#1E293B",
+      "ACCENT_HOVER": "#334155",
+      "ACCENT_TEXT": "#FFFFFF",
+      "ACCENT_GOLD": "#C5A070",
+      "ACCENT_TERRACOTTA": "#D97757",
+      "ACCENT_TERRA_HOVER": "#BF6345",
+      "ACCENT_SAGE": "#2D7A32",
+      "ACCENT_SAGE_HOVER": "#246328",
+      "ACCENT_RUST": "#C85A5A",
+      "ACCENT_RUST_HOVER": "#A84444"
+    },
+    "pastelStatus": {
+      "clean": { "bg": "#EAF2F8", "text": "#3E7B99", "border": "#D0E4F0" },
+      "worn": { "bg": "#FEF5E7", "text": "#C97A24", "border": "#FCE4C3" },
+      "laundry": { "bg": "#FDEBEB", "text": "#C85A5A", "border": "#F8D1D1" },
+      "ready": { "bg": "#EAF7EE", "text": "#2D7A32", "border": "#CCEBD3" }
+    },
+    "typography": {
+      "TEXT_PRIMARY": "#1E242B",
+      "TEXT_MUTED": "#6B7280",
+      "TEXT_FAINT": "#9CA3AF",
+      "FONT_FAMILY": "Segoe UI, Roboto, Helvetica, sans-serif"
+    },
+    "radii": {
+      "RADIUS_CARD": 18,
+      "RADIUS_PILL": 24,
+      "RADIUS_SM": 10
+    }
+  },
+  "loginTheme": {
+    "description": "Editorial Split-Screen (Deep Navy 52% + Warm Alabaster 48%, responsive < 900px)",
+    "tokens": {
+      "NAVY_PRIMARY": "#1B263B",
+      "NAVY_SECONDARY": "#24324C",
+      "NAVY_BORDER": "#364869",
+      "WARM_CANVAS": "#F7F5F0",
+      "SURFACE_WHITE": "#FFFFFF",
+      "TAB_TRACK": "#ECE8DF",
+      "COGNAC": "#B87D4B",
+      "COGNAC_TEXT": "#7A4B22",
+      "COGNAC_LIGHT": "#E5CBAF",
+      "INK_PRIMARY": "#141A24",
+      "INK_SECONDARY": "#556070",
+      "BORDER_IDLE": "#D8D2C5",
+      "ERROR_RED": "#C43B3B",
+      "ERROR_BG": "#FDF2F2",
+      "SUCCESS_GREEN": "#2E7D5B"
+    }
+  }
+}
