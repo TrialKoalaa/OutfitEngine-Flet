@@ -39,10 +39,10 @@ class AnalyticsEngine:
         vibe_counts = dict(Counter(getattr(item, "vibe", "Smart Casual") for item in items))
 
         top_worn = sorted(items, key=lambda x: x.times_worn, reverse=True)[:4]
-        forgotten_items = [
-            item for item in items
-            if item.days_since_worn() >= 30 and item.times_worn <= 1
-        ][:4]
+        forgotten_items = sorted(
+            [item for item in items if item.days_since_worn() >= 30],
+            key=lambda x: (-x.days_since_worn(), x.times_worn),
+        )[:4]
 
         return {
             "total_items": total_items,
