@@ -42,7 +42,7 @@ class DashboardPage(ft.Container):
         self._build_ui()
         self.refresh()
 
-    def _build_status_card(self, title: str, count_ctrl: ft.Text, icon: str, bg_color: str, text_color: str, border_color: str, on_click_route: str = "laundry"):
+    def _build_status_card(self, title: str, count_ctrl: ft.Text, icon: str, bg_color: str, text_color: str, border_color: str, on_click_route: str = "wardrobe"):
         """Membangun kartu status pastel ala Screen 3 Dashboard Outfit Journey."""
         return ft.Container(
             expand=True,
@@ -306,7 +306,7 @@ class DashboardPage(ft.Container):
                     controls=[
                         ft.Icon(ft.Icons.WARNING_AMBER_ROUNDED, size=40, color=Theme.ACCENT_PRIMARY),
                         ft.Text(
-                            "Katalog Pakaian Belum Lengkap\n\nPastikan ada Atasan, Bawahan, dan Sepatu dengan status 'Clean' di katalog.",
+                            "Katalog Pakaian Belum Lengkap\n\nPastikan tersedia minimal 1 Atasan, 1 Bawahan, dan 1 Alas Kaki di katalog lemari.",
                             size=12,
                             color=Theme.TEXT_MUTED,
                             text_align=ft.TextAlign.CENTER,
@@ -325,7 +325,7 @@ class DashboardPage(ft.Container):
 
             # Conflict Detection Check
             weather = self.weather_dropdown.value or "Normal / Sejuk"
-            if "Panas" in weather and outfit.outer and getattr(outfit.outer, "warmth", 2) >= 3:
+            if ("Terik" in weather or "Adem" in weather or "Panas" in weather) and outfit.outer and getattr(outfit.outer, "warmth", 2) >= 3:
                 self.conflict_banner.visible = True
                 self.conflict_banner.content.controls[1].value = (
                     f"⚠️ Outfit Conflict Detected: Cuaca {weather} namun '{outfit.outer.name}' berkarakter hangat tebal."
@@ -336,21 +336,27 @@ class DashboardPage(ft.Container):
             preview = OutfitPreview(
                 outfit=outfit,
                 data_manager=self.data_manager,
-                on_wear_today=self.refresh,
-                on_save_favorite=self.refresh,
+                on_wear_today=self._on_outfit_worn,
+                on_save_favorite=self._on_outfit_saved,
             )
             self.preview_container.content = preview
 
         safe_update(self)
+
+    def _on_outfit_worn(self) -> None:
+        self.refresh()
+        if self.app:
+            self.app.refresh_status_bar()
+
+    def _on_outfit_saved(self) -> None:
+        if self.app:
+            self.app.refresh_status_bar()
 
     def refresh(self) -> None:
         summary = self.analytics_engine.get_wardrobe_summary()
         self.val_total.value = str(summary.get("total_items", 0))
         self.val_top.value = str(summary.get("category_counts", {}).get("Atasan", 0))
         self.val_bottom.value = str(summary.get("category_counts", {}).get("Bawahan", 0))
-        self.val_rewear_score.value = f"{summary.get('utilization_rate', 82)}%"
+        self.val_rewear_score.value = f"{summary.get('utilization_rate', 0)}%"
 
-        if not self.current_recommendations:
-            self._generate_recommendation()
-        else:
-            self._show_active_recommendation()
+        self._generate_recommendation()

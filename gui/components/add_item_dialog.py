@@ -1,6 +1,6 @@
 """
 gui/components/add_item_dialog.py — Dialog modal untuk memasukkan pakaian ke lemari katalog (Flet).
-Menggunakan Tema Studio Earth Tone & Sand Gold.
+Desain: "Outfit Journey" — Warm Ivory Canvas & Soft Pastel Aesthetic.
 """
 
 import os

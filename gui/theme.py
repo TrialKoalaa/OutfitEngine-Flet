@@ -116,4 +116,21 @@ def get_page(control: ft.Control) -> Optional[ft.Page]:
         return None
 
 
-AppTheme = Theme
+class LoginTheme:
+    """Token warna Editorial Split-Screen (Konsep B) khusus halaman LoginPage."""
+
+    NAVY_PRIMARY = "#1B263B"
+    NAVY_SECONDARY = "#24324C"
+    NAVY_BORDER = "#364869"
+    WARM_CANVAS = "#F7F5F0"
+    SURFACE_WHITE = "#FFFFFF"
+    TAB_TRACK = "#ECE8DF"
+    COGNAC = "#B87D4B"
+    COGNAC_TEXT = "#7A4B22"
+    COGNAC_LIGHT = "#E5CBAF"
+    INK_PRIMARY = "#141A24"
+    INK_SECONDARY = "#556070"
+    BORDER_IDLE = "#D8D2C5"
+    ERROR_RED = "#C43B3B"
+    ERROR_BG = "#FDF2F2"
+    SUCCESS_GREEN = "#2E7D5B"

@@ -1,7 +1,7 @@
 """
 gui/components/outfit_preview.py — Widget visual untuk menampilkan kombinasi setelan OOTD lengkap (Flet).
 Dilengkapi Color Swatches, Badge Kriteria, Susunan Layer Pakaian, dan Styling Notes.
-Menggunakan Tema Studio Earth Tone & Sand Gold.
+Desain: "Outfit Journey" — Warm Ivory Canvas & Soft Pastel Aesthetic.
 """
 
 from typing import Optional, Callable
@@ -22,12 +22,14 @@ class OutfitPreview(ft.Container):
         data_manager: DataManager,
         on_wear_today: Optional[Callable[[], None]] = None,
         on_save_favorite: Optional[Callable[[], None]] = None,
+        show_save_button: bool = True,
         **kwargs
     ) -> None:
         self.outfit: Outfit = outfit
         self.data_manager: DataManager = data_manager
         self.on_wear_today = on_wear_today
         self.on_save_favorite = on_save_favorite
+        self.show_save_button: bool = show_save_button
 
         super().__init__(
             border_radius=Theme.RADIUS_CARD,
@@ -156,9 +158,9 @@ class OutfitPreview(ft.Container):
             )
 
         # 5. Tombol Aksi Bawah
-        actions_row = ft.Row(
-            spacing=10,
-            controls=[
+        action_buttons = []
+        if self.show_save_button:
+            action_buttons.append(
                 ft.Container(
                     content=ft.Row(
                         alignment=ft.MainAxisAlignment.CENTER,
@@ -176,25 +178,32 @@ class OutfitPreview(ft.Container):
                     expand=True,
                     on_click=self._handle_save_favorite,
                     ink=True,
+                )
+            )
+
+        action_buttons.append(
+            ft.Container(
+                content=ft.Row(
+                    alignment=ft.MainAxisAlignment.CENTER,
+                    spacing=6,
+                    controls=[
+                        ft.Icon(ft.Icons.CHECK_CIRCLE_OUTLINE_ROUNDED, size=15, color=Theme.ACCENT_TEXT),
+                        ft.Text("Pakai Hari Ini", size=12, weight=ft.FontWeight.BOLD, color=Theme.ACCENT_TEXT),
+                    ]
                 ),
-                ft.Container(
-                    content=ft.Row(
-                        alignment=ft.MainAxisAlignment.CENTER,
-                        spacing=6,
-                        controls=[
-                            ft.Icon(ft.Icons.CHECK_CIRCLE_OUTLINE_ROUNDED, size=15, color=Theme.ACCENT_TEXT),
-                            ft.Text("Pakai Hari Ini", size=12, weight=ft.FontWeight.BOLD, color=Theme.ACCENT_TEXT),
-                        ]
-                    ),
-                    height=40,
-                    border_radius=Theme.RADIUS_PILL,
-                    bgcolor=Theme.ACCENT_PRIMARY,
-                    alignment=ft.Alignment.CENTER,
-                    expand=True,
-                    on_click=self._handle_wear_today,
-                    ink=True,
-                ),
-            ]
+                height=40,
+                border_radius=Theme.RADIUS_PILL,
+                bgcolor=Theme.ACCENT_PRIMARY,
+                alignment=ft.Alignment.CENTER,
+                expand=True,
+                on_click=self._handle_wear_today,
+                ink=True,
+            )
+        )
+
+        actions_row = ft.Row(
+            spacing=10,
+            controls=action_buttons
         )
 
         # Gabungkan seluruh komponen ke Column utama

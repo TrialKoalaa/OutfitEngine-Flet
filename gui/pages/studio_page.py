@@ -2,7 +2,7 @@
 gui/pages/studio_page.py — Studio Manekin Digital & Mix & Match Interaktif di Flet.
 Menyusun pakaian secara vertikal mengikuti anatomi tubuh manusia (Outer -> Atasan -> Bawahan -> Sepatu),
 dengan tombol geser interaktif, fitur Shuffle/Acak, dan kalkulator skor gaya real-time.
-Menggunakan Tema Studio Earth Tone & Sand Gold.
+Desain: "Outfit Journey" — Warm Ivory Canvas & Soft Pastel Aesthetic.
 """
 
 import random
@@ -420,13 +420,6 @@ class StudioPage(ft.Container):
 
         # Hitung skor evaluasi kecocokan
         if current_top and current_bottom and current_footwear:
-            active_outfit = Outfit(
-                top=current_top,
-                bottom=current_bottom,
-                footwear=current_footwear,
-                outer=current_outer,
-                name="Kombinasi Studio"
-            )
             selected_event = self.event_dropdown.value or "Kuliah Santai"
             score, breakdown = self.recommendation_engine.evaluate_outfit(
                 top=current_top,
@@ -435,8 +428,6 @@ class StudioPage(ft.Container):
                 outer=current_outer,
                 event_name=selected_event,
             )
-            active_outfit.score = score
-            active_outfit.score_breakdown = breakdown
 
             score_val = round(score)
             self.score_display.value = f"{score_val}%"
@@ -491,11 +482,13 @@ class StudioPage(ft.Container):
             return
 
         name = (self.outfit_name_entry.value or "").strip() or "Setelan Studio Manekin"
+        selected_event = self.event_dropdown.value or "Kuliah Santai"
         score, breakdown = self.recommendation_engine.evaluate_outfit(
             top=current_top,
             bottom=current_bottom,
             footwear=current_footwear,
-            outer=current_outer
+            outer=current_outer,
+            event_name=selected_event,
         )
 
         outfit = Outfit(
@@ -506,8 +499,11 @@ class StudioPage(ft.Container):
             name=name,
             score=score,
             score_breakdown=breakdown,
+            criteria_badges=breakdown.get("badges", []),
         )
         success = self.data_manager.save_custom_outfit(outfit)
+        if success and self.app:
+            self.app.refresh_status_bar()
         p = get_page(self)
         if success and p:
             snack = ft.SnackBar(
@@ -526,11 +522,13 @@ class StudioPage(ft.Container):
             return
 
         name = (self.outfit_name_entry.value or "").strip() or "Setelan Studio Manekin"
+        selected_event = self.event_dropdown.value or "Kuliah Santai"
         score, breakdown = self.recommendation_engine.evaluate_outfit(
             top=current_top,
             bottom=current_bottom,
             footwear=current_footwear,
-            outer=current_outer
+            outer=current_outer,
+            event_name=selected_event,
         )
 
         outfit = Outfit(
@@ -541,8 +539,11 @@ class StudioPage(ft.Container):
             name=name,
             score=score,
             score_breakdown=breakdown,
+            criteria_badges=breakdown.get("badges", []),
         )
-        success = self.data_manager.log_wear(outfit, notes="Dipakai dari Studio Manekin")
+        success = self.data_manager.log_wear(outfit, notes=f"Dipakai dari Studio Manekin ({selected_event})")
+        if success and self.app:
+            self.app.refresh_status_bar()
         p = get_page(self)
         if success and p:
             snack = ft.SnackBar(

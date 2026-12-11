@@ -12,7 +12,7 @@ from services.auth_service import AuthService
 from services.data_manager import DataManager
 from services.recommendation_engine import RecommendationEngine
 from services.analytics_engine import AnalyticsEngine
-from gui.theme import Theme
+from gui.theme import Theme, safe_update
 
 from gui.pages.dashboard_page import DashboardPage
 from gui.pages.criteria_page import CriteriaPage
@@ -415,6 +415,12 @@ class OutfitEngineApp:
             f"❤️ Favorit: {saved}"
         )
         self.status_lbl.value = text
+
+    def refresh_status_bar(self) -> None:
+        """Memperbarui teks status bar dan langsung merender perubahan ke UI."""
+        if hasattr(self, "status_lbl"):
+            self._update_status_bar()
+            safe_update(self.status_lbl)
 
     def mainloop(self) -> None:
         """Menjalankan loop aplikasi Flet."""

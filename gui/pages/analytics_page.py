@@ -1,6 +1,6 @@
 """
 gui/pages/analytics_page.py — Halaman Analisis Statistik Lemari & Riwayat Pemakaian di Flet.
-Menggunakan Tema Studio Earth Tone & Sand Gold.
+Desain: "Outfit Journey" — Warm Ivory Canvas & Soft Pastel Aesthetic.
 """
 
 from typing import List
@@ -62,7 +62,7 @@ class AnalyticsPage(ft.Container):
                     ft.Text("📈 Efisiensi & Utilisasi Pakaian", size=15, weight=ft.FontWeight.BOLD, color=Theme.TEXT_PRIMARY),
                     self.lbl_util_rate,
                     self.progress_util,
-                    ft.Text("Persentase pakaian yang aktif dipakai dalam 30 hari terakhir.", size=11, color=Theme.TEXT_MUTED),
+                    ft.Text("Persentase pakaian di lemari yang sudah pernah dipakai.", size=11, color=Theme.TEXT_MUTED),
                 ]
             )
         )
@@ -210,7 +210,15 @@ class AnalyticsPage(ft.Container):
                     content=ft.Row(
                         alignment=ft.MainAxisAlignment.SPACE_BETWEEN,
                         controls=[
-                            ft.Text(f"{item.icon} {item.name}", size=11, weight=ft.FontWeight.BOLD, color=Theme.TEXT_PRIMARY),
+                            ft.Text(
+                                f"{item.icon} {item.name}",
+                                size=11,
+                                weight=ft.FontWeight.BOLD,
+                                color=Theme.TEXT_PRIMARY,
+                                expand=True,
+                                max_lines=1,
+                                overflow=ft.TextOverflow.ELLIPSIS,
+                            ),
                             ft.Text(f"{item.times_worn}x dipakai", size=11, color=Theme.ACCENT_PRIMARY),
                         ]
                     )
@@ -234,7 +242,14 @@ class AnalyticsPage(ft.Container):
                     content=ft.Row(
                         alignment=ft.MainAxisAlignment.SPACE_BETWEEN,
                         controls=[
-                            ft.Text(f"{item.icon} {item.name}", size=11, color=Theme.TEXT_PRIMARY),
+                            ft.Text(
+                                f"{item.icon} {item.name}",
+                                size=11,
+                                color=Theme.TEXT_PRIMARY,
+                                expand=True,
+                                max_lines=1,
+                                overflow=ft.TextOverflow.ELLIPSIS,
+                            ),
                             ft.Text(days_txt, size=11, color=Theme.ACCENT_TERRACOTTA),
                         ]
                     )

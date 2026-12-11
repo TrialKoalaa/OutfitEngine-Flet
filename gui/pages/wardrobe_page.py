@@ -27,7 +27,6 @@ class WardrobePage(ft.Container):
         self.app = app
 
         self.current_category_filter: str = "Semua"
-        self.current_vibe_filter: str = "Semua Gaya"
 
         super().__init__(
             expand=True,
@@ -180,9 +179,14 @@ class WardrobePage(ft.Container):
             dialog = AddItemDialog(
                 page=p,
                 data_manager=self.data_manager,
-                on_saved=self.refresh
+                on_saved=self._on_wardrobe_mutated
             )
             dialog.show()
+
+    def _on_wardrobe_mutated(self) -> None:
+        self.refresh()
+        if self.app:
+            self.app.refresh_status_bar()
 
     def _on_category_chip_selected(self, val: str) -> None:
         self.current_category_filter = val
@@ -241,6 +245,8 @@ class WardrobePage(ft.Container):
 
     def _handle_delete_item(self, item: ClothingItem) -> None:
         self.data_manager.delete_item(item.id)
+        if self.app:
+            self.app.refresh_status_bar()
         p = get_page(self)
         if p:
             snack = ft.SnackBar(

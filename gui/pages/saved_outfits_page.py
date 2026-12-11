@@ -1,6 +1,6 @@
 """
 gui/pages/saved_outfits_page.py — Halaman Koleksi Setelan Favorit & Kustom di Flet.
-Menggunakan Tema Studio Earth Tone & Sand Gold.
+Desain: "Outfit Journey" — Warm Ivory Canvas & Soft Pastel Aesthetic.
 """
 
 import flet as ft
@@ -82,9 +82,36 @@ class SavedOutfitsPage(ft.Container):
         self.cards_row.controls.clear()
 
         saved_data = self.data_manager.load_saved_outfits()
-        self.count_badge.content.value = f"{len(saved_data)} Setelan Tersimpan"
+        wardrobe = self.data_manager.load_wardrobe()
+        item_map = {item.id: item for item in wardrobe}
 
-        if not saved_data:
+        valid_outfits = []
+        for s in reversed(saved_data):
+            top = item_map.get(s.get("top_id"))
+            bottom = item_map.get(s.get("bottom_id"))
+            footwear = item_map.get(s.get("footwear_id"))
+            outer = item_map.get(s.get("outer_id"))
+
+            if not top or not bottom or not footwear:
+                continue
+
+            valid_outfits.append(
+                Outfit(
+                    top=top,
+                    bottom=bottom,
+                    footwear=footwear,
+                    outer=outer,
+                    name=s.get("name", "Setelan Tersimpan"),
+                    score=s.get("score", 85.0),
+                    score_breakdown=s.get("score_breakdown", {}),
+                    criteria_badges=s.get("criteria_badges", []),
+                    outfit_id=s.get("id")
+                )
+            )
+
+        self.count_badge.content.value = f"{len(valid_outfits)} Setelan Tersimpan"
+
+        if not valid_outfits:
             empty_box = ft.Container(
                 alignment=ft.Alignment.CENTER,
                 padding=60,
@@ -105,33 +132,12 @@ class SavedOutfitsPage(ft.Container):
             )
             self.cards_row.controls.append(empty_box)
         else:
-            wardrobe = self.data_manager.load_wardrobe()
-            item_map = {item.id: item for item in wardrobe}
-
-            for s in reversed(saved_data):
-                top = item_map.get(s.get("top_id"))
-                bottom = item_map.get(s.get("bottom_id"))
-                footwear = item_map.get(s.get("footwear_id"))
-                outer = item_map.get(s.get("outer_id"))
-
-                if not top or not bottom or not footwear:
-                    continue
-
-                outfit = Outfit(
-                    top=top,
-                    bottom=bottom,
-                    footwear=footwear,
-                    outer=outer,
-                    name=s.get("name", "Setelan Tersimpan"),
-                    score=s.get("score", 85.0),
-                    score_breakdown=s.get("score_breakdown", {}),
-                    outfit_id=s.get("id")
-                )
-
+            for outfit in valid_outfits:
                 preview = OutfitPreview(
                     outfit=outfit,
                     data_manager=self.data_manager,
-                    on_wear_today=self.refresh,
+                    on_wear_today=self._on_outfit_worn,
+                    show_save_button=False,
                 )
 
                 del_btn = ft.Container(
@@ -147,7 +153,7 @@ class SavedOutfitsPage(ft.Container):
                     border_radius=6,
                     bgcolor=Theme.BG_CARD,
                     alignment=ft.Alignment.CENTER,
-                    on_click=lambda e, o_id=s.get("id"): self._delete_saved(o_id),
+                    on_click=lambda e, o_id=outfit.id: self._delete_saved(o_id),
                     ink=True,
                 )
 
@@ -165,9 +171,16 @@ class SavedOutfitsPage(ft.Container):
 
         safe_update(self)
 
+    def _on_outfit_worn(self) -> None:
+        self.refresh()
+        if self.app:
+            self.app.refresh_status_bar()
+
     def _delete_saved(self, outfit_id: str) -> None:
         if outfit_id:
             self.data_manager.delete_saved_outfit(outfit_id)
+            if self.app:
+                self.app.refresh_status_bar()
             p = get_page(self)
             if p:
                 snack = ft.SnackBar(

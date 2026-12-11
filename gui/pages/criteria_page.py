@@ -1,6 +1,6 @@
 """
 gui/pages/criteria_page.py — Halaman Khusus Rekomendasi OOTD Berbasis Kriteria Pilihan (Flet).
-Dilengkapi dengan Selektor Tombol Kapsul (Interactive Tag Chips) dan Tema Earth Tone.
+Dilengkapi dengan Selektor Tombol Kapsul (Interactive Tag Chips) dan Tema Outfit Journey.
 """
 
 from typing import List
@@ -185,7 +185,7 @@ class CriteriaPage(ft.Container):
             color_palette=palette,
             outer_pref=outer,
             warmth_pref=warmth,
-            top_n=4
+            top_n=5
         )
 
         self._render_results()
@@ -232,8 +232,8 @@ class CriteriaPage(ft.Container):
                 preview = OutfitPreview(
                     outfit=outfit,
                     data_manager=self.data_manager,
-                    on_wear_today=self.refresh,
-                    on_save_favorite=self.refresh,
+                    on_wear_today=self._on_outfit_worn,
+                    on_save_favorite=self._on_outfit_saved,
                 )
 
                 card_wrapper = ft.Column(
@@ -246,6 +246,15 @@ class CriteriaPage(ft.Container):
                 self.results_column.controls.append(card_wrapper)
 
         safe_update(self)
+
+    def _on_outfit_worn(self) -> None:
+        self.refresh()
+        if self.app:
+            self.app.refresh_status_bar()
+
+    def _on_outfit_saved(self) -> None:
+        if self.app:
+            self.app.refresh_status_bar()
 
     def refresh(self) -> None:
         self._find_recommendations()

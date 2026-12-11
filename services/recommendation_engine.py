@@ -1,7 +1,7 @@
 """
 services/recommendation_engine.py — Mesin Rekomendasi Cerdas untuk OutfitEngine.
 Mendukung:
-1. Rekomendasi Berbasis Kriteria Multi-Parameter (Acara, Gaya, Palet Warna, Outer, Suhu).
+1. Rekomendasi Berbasis Kriteria Multi-Parameter (Acara, Palet Warna, Outer, Suhu).
 2. Rekomendasi Cepat Berdasarkan Konteks Cuaca & Acara.
 """
 
@@ -304,7 +304,6 @@ class RecommendationEngine:
         event_name: str = "Kuliah Santai",
         weather_name: str = "Normal / Sejuk",
         top_n: int = 5,
-        **kwargs
     ) -> List[Outfit]:
         """Pintasan untuk generator cepat."""
         return self.generate_criteria_recommendations(
