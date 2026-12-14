@@ -108,4 +108,4 @@ python seed_data.py
 
 ---
 
-*Dikembangkan oleh Kelompok 3 Mahasiswa — Pemrograman Dasar 2026*
+*Dikembangkan oleh Kelompok 9 Mahasiswa — Pemrograman Dasar 2026*
